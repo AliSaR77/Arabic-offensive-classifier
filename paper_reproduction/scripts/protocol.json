@@ -1,0 +1,24 @@
+{
+  "created": "2026-10-03",
+  "source_workbook": "C:\\Users\\Alise\\Downloads\\SDP2_Final_Project_Datasets.xlsx",
+  "source_sha256": "f7747ca8b5251bc085adcbd8f987ab18cf86a30c43b2bc3549ea9e2dafff7473",
+  "random_seed": 42,
+  "training_split": {
+    "train": 16656,
+    "validation": 2082,
+    "internal_test": 2082
+  },
+  "external_full_rows": 3346,
+  "shared_evaluation_rows": 900,
+  "shared_sampling": "300 rows from each MLMA offense_type using pandas sample(random_state=42)",
+  "primary_metric": "Macro F1",
+  "secondary_metrics": [
+    "accuracy",
+    "NOT precision/recall/F1",
+    "OFF precision/recall/F1",
+    "confusion matrix",
+    "direct FNR",
+    "indirect FNR"
+  ],
+  "leakage_rule": "No exact normalized tweet_model overlap between training and MLMA"
+}

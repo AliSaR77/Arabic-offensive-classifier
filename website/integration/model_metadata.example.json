@@ -1,0 +1,8 @@
+{
+  "model_version": "marbertv2-experiment1",
+  "base_checkpoint": "UBC-NLP/MARBERTv2",
+  "id2label": {"0": "NOT", "1": "OFF"},
+  "label2id": {"NOT": 0, "OFF": 1},
+  "max_length": 128,
+  "preprocessing_version": "sdp2-exp1-tweet-model-v1"
+}

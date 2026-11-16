@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "text": "استبدل هذا النص بمثال مرجعي من الدفتر",
+      "processed_text": "الناتج الدقيق من وظيفة المعالجة في الدفتر",
+      "input_ids": [0],
+      "prediction": "NOT",
+      "not_probability": 0.0,
+      "off_probability": 0.0
+    }
+  ]
+}

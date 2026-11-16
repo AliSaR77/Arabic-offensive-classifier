@@ -1,0 +1,11 @@
+models/*
+!models/README.md
+*.zip
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+outputs/*
+!outputs/.gitkeep
+training_preprocessing.py
+integration/notebook_reference.json

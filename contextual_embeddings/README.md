@@ -1,19 +1,21 @@
-# Contextual word embeddings
+# Contextual embedding analysis
 
-## Purpose
+This directory investigates contextual representations produced by Arabic language models and examines whether offensive-language labels and related attributes are reflected in embedding geometry.
 
-This component studies contextual representations produced by Arabic language models and compares separation across offensive-language labels and related attributes. The supplied contextual-embedding notebook is the primary entry point.
+## Files
 
-## Contents
+- `notebooks/SDP2_03_Contextual_Embedding_Analysis.ipynb` — complete embedding extraction, comparison, and analysis workflow.
+- `scripts/` — supporting diagnostic scripts.
+- `results/` — approved aggregate summaries and interpretation notes.
 
-- `notebooks/` — embedding extraction and analysis notebooks.
-- `scripts/` — reusable analysis code.
-- `results/` — approved aggregate tables and figures.
+## Inputs and outputs
 
-## How to run
+The notebook uses the project corpus and model configuration documented in the notebook and `../data/`. The included dataset workbook is provided for private supervisor evaluation only. Outputs include contextual representations, separation statistics, comparisons, and visual summaries. Large embeddings should remain local.
 
-Use the documented environment and authorized local data paths. Run extraction before analysis, preserve the random seed and split manifest, and save only shareable aggregate outputs.
+## Reproduction
 
-## Interpretation
+Install the documented dependencies, confirm authorized local dataset and model paths, run the notebook in order, and record the model, tokenizer, preprocessing version, random seed, split manifest, and aggregation rule for each reported statistic.
 
-Embedding separation is evidence about representation geometry; it does not by itself establish causal understanding or robust generalization.
+## Interpretation limits
+
+Embedding separation is evidence about representation geometry. It does not by itself demonstrate causal understanding, fairness, or robust generalization.

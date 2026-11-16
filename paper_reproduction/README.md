@@ -1,20 +1,21 @@
 # Paper reproduction
 
-## Purpose
+This directory contains the materials used to reproduce and audit the relevant experiments from the source paper. It connects the fine-tuning workflow to the paper’s data definitions, task descriptions, evaluation procedures, and reported results.
 
-This component reproduces the relevant experiments and reported analyses from the source paper using the same fine-tuning notebook, documented data, preprocessing, splits, and evaluation procedures.
+## Files
 
-## Contents
+- `notebooks/SDP2_MLMA_Five_Experiments.ipynb` — reproducible five-task fine-tuning workflow.
+- `results/MLMA_PAPER_EXPERIMENT_PROTOCOL.md` — experiment boundaries and reproduction protocol.
+- `results/MLMA_LABEL_AUDIT.md` — audit of released labels and differences between the paper and available data.
 
-- `notebooks/` — reproduction notebooks.
-- `scripts/` — data preparation, baselines, audits, and evaluation.
-- `configs/` — experiment settings and seeds.
-- `results/` — reproduction summaries, tables, and approved figures.
+## Data and evaluation
 
-## How to run
+The clean project corpus is included in `../data/supervisor_evaluation/` because this is a private evaluation repository. Dataset provenance and access conditions must be reviewed before public release.
 
-Follow the notebooks and scripts in numerical order. Obtain any restricted datasets through their authorized sources, verify checksums, generate the documented splits, run the baselines, and compare the resulting metrics with the paper.
+## Reproduction
 
-## Reporting differences
+Run the notebook using the documented dataset version, preprocessing rules, split manifest, random seed, model configuration, and metric definitions. Compare results only when task populations and labels are compatible.
 
-Any mismatch with the paper must be reported explicitly with the source version, preprocessing differences, split differences, and metric definition. No labels or results should be silently changed to force agreement.
+## Discrepancies
+
+Any difference from the paper must identify its cause, such as a changed release, unavailable source file, preprocessing mismatch, split difference, or metric definition. Results must not be silently modified to force agreement.

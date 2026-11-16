@@ -1,20 +1,20 @@
 # Fine-tuning experiments
 
-## Purpose
+This directory contains the principal model-training workflows for Arabic offensive-language classification. The notebooks preserve data preparation, train/validation/test separation, fine-tuning, checkpoint selection, evaluation, and result interpretation.
 
-This component contains the expanded-corpus fine-tuning notebook covering training, validation, testing, checkpoint selection, and final evaluation. The five-experiment notebook is also retained for the earlier MLMA task experiments.
+## Files
 
-## Contents
+- `notebooks/Experiments_Expanded_Corpus.ipynb` — fine-tuning experiments using the expanded Arabic corpus.
+- `notebooks/SDP2_MLMA_Five_Experiments.ipynb` — the earlier five-task MLMA workflow with leakage-safe evaluation.
 
-- `notebooks/` — the complete five-experiment fine-tuning notebook.
-- `scripts/` — reusable preparation and verification scripts.
-- `configs/` — seeds and experiment settings.
-- `results/` — summarized metrics and approved figures.
+## Inputs and outputs
 
-## How to run
+The notebooks use the clean corpus documented in `../data/`. The dataset workbook is included in the private repository for supervisor evaluation. The workflows produce metrics, task summaries, predictions, and figures when the required local model and data files are available. Model checkpoints are not committed.
 
-Open the notebook in `notebooks/`, install the documented dependencies, verify the authorized dataset path, and run the cells in order. Do not commit restricted input text or model checkpoints.
+## Reproduction
 
-## Reproducibility
+Create the documented environment, verify the dataset version, run the notebook cells in order, and record the random seed, split sizes, checkpoint, tokenizer, preprocessing configuration, and metric definitions.
 
-Record the model checkpoint, tokenizer, data split, random seed, preprocessing version, and evaluation metrics for each run.
+## Interpretation
+
+Scores must be interpreted with the task definition, data split, label mapping, and evaluation metric. Results from incompatible populations or label schemes must not be compared directly.

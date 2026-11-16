@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This component reproduces the relevant experiments and reported analyses from the source paper using documented data, preprocessing, splits, and evaluation procedures.
+This component reproduces the relevant experiments and reported analyses from the source paper using the same fine-tuning notebook, documented data, preprocessing, splits, and evaluation procedures.
 
 ## Contents
 

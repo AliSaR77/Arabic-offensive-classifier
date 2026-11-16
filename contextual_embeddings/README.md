@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This component studies contextual representations produced by Arabic language models and compares separation across offensive-language labels and related attributes.
+This component studies contextual representations produced by Arabic language models and compares separation across offensive-language labels and related attributes. The supplied contextual-embedding notebook is the primary entry point.
 
 ## Contents
 

@@ -2,11 +2,11 @@
 
 ## Purpose
 
-This component contains the transformer fine-tuning experiments for Arabic offensive-language classification.
+This component contains the expanded-corpus fine-tuning notebook covering training, validation, testing, checkpoint selection, and final evaluation. The five-experiment notebook is also retained for the earlier MLMA task experiments.
 
 ## Contents
 
-- `notebooks/` — executable experiment notebooks.
+- `notebooks/` — the complete five-experiment fine-tuning notebook.
 - `scripts/` — reusable preparation and verification scripts.
 - `configs/` — seeds and experiment settings.
 - `results/` — summarized metrics and approved figures.

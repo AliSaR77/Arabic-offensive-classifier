@@ -5,6 +5,7 @@ This directory contains the materials used to reproduce and audit the relevant e
 ## Files
 
 - `notebooks/SDP2_MLMA_Five_Experiments.ipynb` — reproducible five-task fine-tuning workflow.
+- `source/paper.txt` — source paper text used to define the reproduction scope.
 - `results/MLMA_PAPER_EXPERIMENT_PROTOCOL.md` — experiment boundaries and reproduction protocol.
 - `results/MLMA_LABEL_AUDIT.md` — audit of released labels and differences between the paper and available data.
 

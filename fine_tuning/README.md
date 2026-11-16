@@ -4,8 +4,7 @@ This directory contains the principal model-training workflows for Arabic offens
 
 ## Files
 
-- `notebooks/Experiments_Expanded_Corpus.ipynb` — fine-tuning experiments using the expanded Arabic corpus.
-- `notebooks/SDP2_MLMA_Five_Experiments.ipynb` — the earlier five-task MLMA workflow with leakage-safe evaluation.
+- `notebooks/Experiments_Expanded_Corpus.ipynb` — the complete fine-tuning workflow using the expanded Arabic corpus.
 
 ## Inputs and outputs
 

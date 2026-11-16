@@ -5,8 +5,7 @@ This directory investigates contextual representations produced by Arabic langua
 ## Files
 
 - `notebooks/SDP2_03_Contextual_Embedding_Analysis.ipynb` — complete embedding extraction, comparison, and analysis workflow.
-- `scripts/` — supporting diagnostic scripts.
-- `results/` — approved aggregate summaries and interpretation notes.
+- `results/` — aggregate analysis summary and interpretation notes.
 
 ## Inputs and outputs
 

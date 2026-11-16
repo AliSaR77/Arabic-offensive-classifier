@@ -12,6 +12,7 @@ This directory contains the application used to demonstrate the Arabic offensive
 - `tests/` — application and preprocessing tests.
 - `requirements.txt` — Python dependencies.
 - `VALIDATION.md` — validation evidence and known limitations.
+- `diagnostics/diagnose_dog_shortcut.py` — a model sanity check for spurious dog-related lexical shortcuts.
 
 ## Setup and execution
 

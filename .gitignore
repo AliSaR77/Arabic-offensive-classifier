@@ -25,3 +25,7 @@ tmp/
 *.log
 .DS_Store
 Thumbs.db
+
+# Private supervisor-evaluation dataset explicitly included in this repository
+!data/supervisor_evaluation/
+!data/supervisor_evaluation/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx

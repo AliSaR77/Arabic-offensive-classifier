@@ -1,4 +1,4 @@
-"""Sentence tracing, contextual plots, attribution and minimal-pair utilities."""
+"""Sentence tracing, evidence export, and contextual plotting utilities."""
 from __future__ import annotations
 
 import html
@@ -104,7 +104,7 @@ class WordTraceService:
             import plotly.graph_objects as go
             from plotly.subplots import make_subplots
         except ImportError:
-            return None
+            go = make_subplots = None
         word = (word or "").strip()
         rows = self._matches(word)
         coordinate_sets = [
@@ -118,6 +118,20 @@ class WordTraceService:
             rows[y] = pd.to_numeric(rows[y], errors="coerce")
         if rows[[c for pair in coordinate_sets for c in pair[:2]]].notna().sum().sum() == 0:
             return None
+
+        if go is None:
+            import matplotlib.pyplot as plt
+            figure, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+            colors = {"OFF": "#dc2626", "NOT": "#2563eb"}
+            for axis, (x, y, title) in zip(axes, coordinate_sets):
+                valid = rows.dropna(subset=[x, y])
+                for label in ["NOT", "OFF"]:
+                    group = valid[valid["gold_label"] == label]
+                    axis.scatter(group[x], group[y], label=label, color=colors[label], alpha=0.72)
+                axis.set_title(title); axis.grid(alpha=0.2); axis.legend()
+            figure.suptitle(f"Contextual representations for: {word}")
+            figure.tight_layout()
+            return figure
 
         figure = make_subplots(rows=1, cols=2, subplot_titles=[c[2] for c in coordinate_sets])
         colors = {"OFF": "#dc2626", "NOT": "#2563eb"}
@@ -139,25 +153,3 @@ class WordTraceService:
             height=470, template="plotly_white", margin={"l": 30, "r": 20, "t": 70, "b": 35},
         )
         return figure
-
-    def compare_pair(self, original: str, edited: str):
-        if not getattr(self.classifier, "ready", False):
-            return pd.DataFrame(), pd.DataFrame(), "Install the local model bundle to run minimal-pair analysis."
-        if not (original or "").strip() or not (edited or "").strip():
-            return pd.DataFrame(), pd.DataFrame(), "Enter both the original and edited sentences."
-        predictions = self.classifier.predict_batch([original, edited])
-        summary = pd.DataFrame([
-            {
-                "version": name,
-                "text": text,
-                "prediction": result["prediction"],
-                "OFF probability": round(result["off_probability"], 6),
-                "NOT probability": round(result["not_probability"], 6),
-            }
-            for name, text, result in zip(["Original", "Edited"], [original, edited], predictions)
-        ])
-        attribution_rows = []
-        for name, text in [("Original", original), ("Edited", edited)]:
-            for item in self.classifier.integrated_gradients(text):
-                attribution_rows.append({"version": name, **item})
-        return summary, pd.DataFrame(attribution_rows), "Attribution scores explain the OFF logit locally; they are not proof of causality."

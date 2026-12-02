@@ -116,42 +116,36 @@ class OffensiveLanguageClassifier:
         return results
     def predict(self, text): return self.predict_batch([text])[0]
 
-    def integrated_gradients(self, text, steps=16):
-        """Return token attributions for the OFF logit using integrated gradients.
+    def contextual_embedding(self, text, target_word):
+        """Extract the normalized contextual vector for one word occurrence.
 
-        This is an explanatory research aid, not a calibrated causal explanation.
-        It runs only against the already-loaded local model and never downloads a
-        model or sends text to an external service.
+        This method is used only by the separate two-branch research service.
+        It does not change the ordinary sentence-classification pipeline.
         """
         if not self.ready: raise ModelUnavailable("The model is currently unavailable.")
         self.validate(text)
-        if not 4 <= int(steps) <= 128: raise ValueError("steps must be between 4 and 128")
-        import torch
+        if not isinstance(target_word, str) or not target_word.strip():
+            raise InputError("Select a supported target word.")
         processed = self.preprocessor(text)
-        encoded = self.tokenizer(processed, return_tensors="pt", truncation=True, max_length=128)
-        encoded = {key: value.to(self.device) for key, value in encoded.items()}
-        input_ids = encoded.pop("input_ids")
-        embedding_layer = self.model.get_input_embeddings()
-        input_embeddings = embedding_layer(input_ids).detach()
-        baseline = torch.zeros_like(input_embeddings)
-        total_gradient = torch.zeros_like(input_embeddings)
-
-        with self._lock:
-            for alpha in torch.linspace(0.0, 1.0, int(steps), device=self.device):
-                interpolated = (baseline + alpha * (input_embeddings - baseline)).detach()
-                interpolated.requires_grad_(True)
-                self.model.zero_grad(set_to_none=True)
-                off_logit = self.model(inputs_embeds=interpolated, **encoded).logits[0, 1]
-                gradient = torch.autograd.grad(off_logit, interpolated)[0]
-                total_gradient += gradient.detach()
-
-        attribution = ((input_embeddings - baseline) * total_gradient / int(steps)).sum(dim=-1).abs()[0]
-        maximum = float(attribution.max().item()) if attribution.numel() else 0.0
-        if maximum > 0: attribution = attribution / maximum
-        tokens = self.tokenizer.convert_ids_to_tokens(input_ids[0].detach().cpu().tolist())
-        special = set(getattr(self.tokenizer, "all_special_tokens", []))
-        return [
-            {"token": token, "attribution": round(float(score), 6)}
-            for token, score in zip(tokens, attribution.detach().cpu().tolist())
-            if token not in special
+        start = processed.find(target_word)
+        if start < 0:
+            raise InputError(f"The selected word {target_word!r} is not present after preprocessing.")
+        end = start + len(target_word)
+        import torch
+        encoded = self.tokenizer(
+            processed, return_tensors="pt", truncation=True, max_length=128,
+            return_offsets_mapping=True,
+        )
+        offsets = encoded.pop("offset_mapping")[0].tolist()
+        positions = [
+            index for index, (left, right) in enumerate(offsets)
+            if right > left and left < end and right > start
         ]
+        if not positions:
+            raise InputError("The selected word was truncated or could not be aligned to tokens.")
+        model_inputs = {key: value.to(self.device) for key, value in encoded.items()}
+        with self._lock, torch.inference_mode():
+            hidden = self.model.base_model(**model_inputs).last_hidden_state[0]
+            vector = hidden[positions].mean(dim=0)
+            vector = vector / torch.clamp(torch.linalg.vector_norm(vector), min=1e-12)
+        return vector.detach().cpu().numpy()

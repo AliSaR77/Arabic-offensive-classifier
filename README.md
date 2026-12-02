@@ -37,7 +37,7 @@ These results have different evidence boundaries. Internal, external, reconstruc
 | [`experiments/08_mlma_multitask_marbertv2/`](experiments/08_mlma_multitask_marbertv2/) | One shared encoder with five task-specific heads. |
 | [`experiments/09_mlma_multiseed_validation/`](experiments/09_mlma_multiseed_validation/) | Seeds 42, 43, and 44 with server scripts and summaries. |
 | [`experiments/10_final_mlma_analysis/`](experiments/10_final_mlma_analysis/) | Final verified tables, figures, statistics, and paper-context comparisons. |
-| [`application/website/`](application/website/) | Local single-text and batch research interface. |
+| [`application/website/`](application/website/) | Local single-text, batch, two-branch hidden-meaning, word-tracing, and evidence interface. |
 | [`docs/`](docs/) | Final report, project notes, decision log, presentation, and animations. |
 | [`scripts/`](scripts/) | Repository validation and result-verification utilities. |
 

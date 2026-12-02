@@ -11,8 +11,50 @@ import gradio as gr
 from config import Settings, ROOT
 from localization import TEXT as T, EXAMPLES
 from model_service import OffensiveLanguageClassifier, InputError, ModelUnavailable
-from batch_service import read_table, classify_table, export_table, RESULT_COLUMNS, ARABIC_COLUMNS
+from batch_service import read_table, classify_table, export_table
 from research_service import WordTraceService
+from two_branch_service import TwoBranchService, TwoBranchUnavailable
+
+def choose_text_column(frame):
+    """Prefer an obvious text field instead of silently selecting an ID."""
+    preferred = ("sentence", "text", "tweet", "content", "comment")
+    lookup = {str(column).strip().lower(): column for column in frame.columns}
+    for name in preferred:
+        if name in lookup:
+            return lookup[name]
+    return frame.columns[0]
+
+def make_batch_preview(result, text_column):
+    """Show only decision-relevant fields while preserving the full download."""
+    columns = []
+    for candidate in ("sample_id", "example_id", "id"):
+        if candidate in result.columns:
+            columns.append(candidate)
+            break
+    if text_column in result.columns:
+        columns.append(text_column)
+    expected = next(
+        (name for name in ("expected_interpretation", "human_label", "gold_label", "label") if name in result.columns),
+        None,
+    )
+    if expected:
+        columns.append(expected)
+    columns.extend(["model_prediction", "off_probability"])
+    if expected:
+        result = result.copy()
+        result["correct"] = result[expected].astype(str).str.upper() == result["model_prediction"].astype(str).str.upper()
+        columns.append("correct")
+    if result["processing_error"].fillna("").ne("").any():
+        columns.append("processing_error")
+    preview = result.loc[:, columns].head(30).copy()
+    labels = {
+        "sample_id": "Sample ID", "example_id": "Example ID", "id": "ID",
+        text_column: "Sentence", "expected_interpretation": "Expected label",
+        "human_label": "Expected label", "gold_label": "Expected label", "label": "Expected label",
+        "model_prediction": "Model prediction", "off_probability": "OFF probability",
+        "correct": "Correct", "processing_error": "Error",
+    }
+    return preview.rename(columns=labels).replace({True: "Yes", False: "No"})
 
 def result_card(result):
     offensive = result["prediction"] == "OFF"
@@ -35,18 +77,44 @@ def analyze_text(text, service):
     except Exception:
         return '<div class="notice error" role="alert">The text could not be analyzed. Check the model configuration and try again.</div>', "", "", ""
 
+def two_branch_card(result):
+    final_off = result["final_off_probability"]
+    final_prediction = result["final_prediction"]
+    final_label = "Offensive" if final_prediction == "OFF" else "Not Offensive"
+    if result["context_used"]:
+        context = f'''<div class="branch-card context-branch"><span>BRANCH 2 · CONTEXT</span><h3>{html.escape(result["target_word"])}</h3><p>OFF similarity: <strong>{result["off_similarity"]:.4f}</strong></p><p>NOT similarity: <strong>{result["not_similarity"]:.4f}</strong></p><p>Context score: <strong>{result["context_score"]:+.4f}</strong></p></div>'''
+        fusion = f'''<div class="branch-card fusion-branch"><span>FUSION RESULT</span><h3>{final_label}</h3><p>Combined OFF probability: <strong>{final_off*100:.1f}%</strong></p><p>The frozen two-feature logistic layer combined both independent signals.</p></div>'''
+    else:
+        context = '<div class="branch-card skipped-branch"><span>BRANCH 2 · SKIPPED</span><h3>No supported word</h3><p>The contextual branch did not run.</p></div>'
+        fusion = f'''<div class="branch-card fallback-branch"><span>FINAL RESULT · FALLBACK</span><h3>{final_label}</h3><p>OFF probability: <strong>{final_off*100:.1f}%</strong></p><p>No fusion was performed; this is the sentence result.</p></div>'''
+    detected = ", ".join(result["detected_words"]) if result["detected_words"] else "None"
+    return f'''<section class="two-branch-output"><div class="branch-flow"><div class="branch-card sentence-branch"><span>BRANCH 1 · SENTENCE</span><h3>{result["sentence_prediction"]}</h3><p>OFF probability: <strong>{result["sentence_off_probability"]*100:.1f}%</strong></p><p>Detected supported words: <strong>{html.escape(detected)}</strong></p></div>{context}{fusion}</div><p class="research-boundary">{html.escape(result["explanation"])}</p></section>'''
+
+def analyze_two_branch(text, target_word, service):
+    try:
+        result = service.predict(text, target_word)
+        return two_branch_card(result), result["processed_text"], result["target_word"] or "Not used"
+    except (InputError, ModelUnavailable, TwoBranchUnavailable) as exc:
+        return f'<div class="notice" role="alert">{html.escape(str(exc))}</div>', "", ""
+    except Exception:
+        return '<div class="notice error" role="alert">The two-branch analysis could not be completed. Check the local artifacts and model.</div>', "", ""
+
 def create_app(service=None):
     settings = service.settings if service is not None else Settings()
     if service is None:
         service = OffensiveLanguageClassifier(settings)
         service.load()
     trace_service = WordTraceService(settings.word_trace_data, service)
+    two_branch_service = TwoBranchService(settings.two_branch_artifacts, service)
     empty = '<section class="result" aria-live="polite">'+T["empty"]+'</section>'
     with gr.Blocks(title=T["title"], css=(ROOT/"assets/styles.css").read_text(), theme=gr.themes.Soft(), head="<script>"+(ROOT/"assets/arabic.js").read_text()+"</script>", analytics_enabled=False, delete_cache=(300,3600)) as demo:
         gr.HTML('<header class="hero"><div class="eyebrow">'+T["eyebrow"]+'</div><h1>'+T["title"]+'</h1><p>'+T["subtitle"]+'</p><div class="hero-chips"><span>Local inference</span><span>Binary OFF / NOT</span><span>Arabic text</span></div></header>')
         status_class = "ready" if service.ready else "unavailable"
         gr.HTML('<div class="status-card '+status_class+'" role="status"><span class="status-dot"></span><div><strong>'+html.escape(service.status)+'</strong><p>'+html.escape(service.reason)+'</p></div></div>')
-        with gr.Tab(T["single"]):
+        # Keep the navigation labels short so every independent tool remains
+        # visible on ordinary laptop screens. Each tab still has a full
+        # descriptive heading inside it.
+        with gr.Tab("Single"):
             text=gr.Textbox(label=T["input"],placeholder=T["placeholder"],lines=7,max_lines=14,max_length=settings.max_chars,rtl=True)
             counter=gr.Markdown(f"0 / {settings.max_chars} characters")
             text.change(lambda x:f"{len(x or '')} / {settings.max_chars} characters",text,counter,queue=False,api_name=False)
@@ -62,7 +130,48 @@ def create_app(service=None):
                 version=gr.Textbox(label="Model version",interactive=False)
             analyze.click(lambda x:analyze_text(x,service),text,[card,processed,timing,version],api_name=False)
             clear.click(lambda:("",empty,"","",""),outputs=[text,card,processed,timing,version],queue=False,api_name=False)
-        with gr.Tab(T["batch"]):
+        with gr.Tab("Two-Branch"):
+            gr.Markdown(
+                "## Context-aware proof of concept\n"
+                "This tab is separate from the general classifier. Branch 2 activates only for "
+                "**كلب، خنزير، عبد، منحرف، وسخ**. If none is present, the tab clearly falls back "
+                "to Branch 1 without claiming fusion."
+            )
+            branch_status_class = "ready" if two_branch_service.ready else "unavailable"
+            gr.HTML(
+                f'<div class="status-card {branch_status_class}"><span class="status-dot"></span>'
+                f'<div><strong>Two-branch artifacts</strong><p>{html.escape(two_branch_service.reason)}</p></div></div>'
+            )
+            branch_text = gr.Textbox(
+                label="Arabic sentence", placeholder="Enter a sentence containing a supported word",
+                lines=6, max_lines=12, max_length=settings.max_chars, rtl=True,
+            )
+            branch_word = gr.Dropdown(
+                choices=["Auto-detect"] + two_branch_service.eligible_words,
+                value="Auto-detect", label="Target word", allow_custom_value=False,
+            )
+            with gr.Row():
+                branch_run = gr.Button("Run the two separate branches", variant="primary", interactive=service.ready)
+                branch_clear = gr.Button("Clear")
+            branch_output = gr.HTML('<section class="result">Enter a sentence to see Branch 1, Branch 2, and the fusion decision separately.</section>')
+            with gr.Accordion("Technical trace", open=False):
+                branch_processed = gr.Textbox(label="Processed sentence", interactive=False, rtl=True)
+                branch_selected = gr.Textbox(label="Context word actually used", interactive=False)
+            branch_run.click(
+                lambda sentence, word: analyze_two_branch(sentence, word, two_branch_service),
+                [branch_text, branch_word], [branch_output, branch_processed, branch_selected], api_name=False,
+            )
+            branch_clear.click(
+                lambda: ("", "Auto-detect", '<section class="result">Enter a sentence to see Branch 1, Branch 2, and the fusion decision separately.</section>', "", ""),
+                outputs=[branch_text, branch_word, branch_output, branch_processed, branch_selected],
+                queue=False, api_name=False,
+            )
+            gr.Markdown(
+                "**Research boundary:** This model was developed with 60 reviewed examples and tested on "
+                "40 newly constructed sentences. It is evidence of feasibility for five words, not a "
+                "replacement for the general classifier."
+            )
+        with gr.Tab("Batch"):
             gr.Markdown(T["batch_help"]+f" Limits: {settings.max_file_mb} MB and {settings.max_rows} rows.")
             upload=gr.File(label=T["file"],file_types=[".csv",".xlsx"],type="filepath")
             column=gr.Dropdown(label=T["column"],choices=[])
@@ -74,7 +183,11 @@ def create_app(service=None):
                 if not path:return gr.update(choices=[],value=None),""
                 try:
                     frame=read_table(path,settings)
-                    return gr.update(choices=list(frame.columns),value=frame.columns[0]),f"Loaded {len(frame)} rows."
+                    selected = choose_text_column(frame)
+                    return (
+                        gr.update(choices=list(frame.columns), value=selected),
+                        f'Loaded {len(frame)} rows. Text column selected: "{selected}".',
+                    )
                 except Exception as exc:
                     return gr.update(choices=[],value=None),str(exc) if isinstance(exc,ValueError) else "The file could not be read."
             upload.change(columns,upload,[column,message],api_name=False)
@@ -86,15 +199,14 @@ def create_app(service=None):
                     # Export under Gradio's managed cache so delete_cache removes user files.
                     folder=tempfile.mkdtemp(prefix="arabic_results_",dir=demo.GRADIO_CACHE)
                     output=export_table(result,folder)
-                    view=result.head(30).rename(columns=dict(zip(RESULT_COLUMNS,ARABIC_COLUMNS)))
-                    view=view.replace({True:"Yes",False:"No"})
+                    view = make_batch_preview(result, name)
                     off=int((result.model_prediction=="OFF").sum());not_=int((result.model_prediction=="NOT").sum())
                     errors=int(result.processing_error.fillna("").ne("").sum())
                     return view,output,f"OFF: {off} · NOT: {not_} · Errors: {errors}"
                 except (ValueError,ModelUnavailable) as exc:return None,None,str(exc)
                 except Exception:return None,None,"The file could not be analyzed. Check the configuration and try again."
             run.click(batch,[upload,column],[preview,download,message],api_name=False)
-        with gr.Tab("Context Trace"):
+        with gr.Tab("Word Trace"):
             gr.Markdown(
                 "## Trace context-dependent words\n"
                 "Search the frozen corpus, inspect labels and real model outputs, and compare original "
@@ -138,32 +250,35 @@ def create_app(service=None):
                 trace_table, trace_download, api_name=False,
             )
 
-            gr.Markdown("## Minimal-pair and token-attribution analysis")
+        with gr.Tab("Evidence"):
             gr.Markdown(
-                "Edit one expression while keeping the rest of the sentence as similar as possible. "
-                "The comparison uses the installed local model only."
+                "## Evidence behind the context-aware model\n"
+                "These are saved experimental results. This tab does not run classification and does not "
+                "change either model."
             )
-            original_text = gr.Textbox(label="Original sentence", lines=4, rtl=True)
-            edited_text = gr.Textbox(label="Edited sentence", lines=4, rtl=True)
-            compare_button = gr.Button(
-                "Compare prediction and attribution", variant="primary", interactive=service.ready,
+            gr.Markdown(
+                "| Study | Result |\n|---|---:|\n"
+                "| Full fine-tuning Macro F1 | **0.9130** |\n"
+                "| Frozen encoder Macro F1 | **0.7811** |\n"
+                "| Mean silhouette: original → fine-tuned | **0.0395 → 0.5626** |\n"
+                "| Mean ARI: original → fine-tuned | **0.0440 → 0.6833** |\n"
+                "| Sentence branch accuracy on 40 new examples | **82.5%** |\n"
+                "| Combined model accuracy on the same examples | **92.5%** |"
             )
-            pair_message = gr.Markdown(
-                "The local model bundle is required for predictions and integrated gradients."
-                if not service.ready else "Ready for local minimal-pair analysis."
-            )
-            pair_results = gr.Dataframe(label="Prediction comparison", interactive=False, wrap=True)
-            attribution_results = gr.Dataframe(
-                label="Token attribution for the OFF score", interactive=False, wrap=True,
-            )
-            compare_button.click(
-                trace_service.compare_pair, [original_text, edited_text],
-                [pair_results, attribution_results, pair_message], api_name=False,
-            )
-        with gr.Tab(T["about"]):
+            repository_root = ROOT.parents[1]
+            evidence_figures = [
+                ("Full versus frozen encoder", repository_root / "experiments/03_full_vs_frozen_encoder/results/full_vs_frozen_performance.png"),
+                ("Global contextual separation", repository_root / "experiments/04_contextual_embedding_analysis/figures/global_separation_means.png"),
+                ("Five-word manual-label PCA", repository_root / "experiments/05_two_branch_hidden_meaning/figures/manual_label_pca_by_word.png"),
+                ("Two-branch comparison", repository_root / "experiments/05_two_branch_hidden_meaning/figures/two_signal_poc_comparison.png"),
+            ]
+            for label, figure_path in evidence_figures:
+                if figure_path.is_file():
+                    gr.Image(value=str(figure_path), label=label, interactive=False, show_download_button=False)
+        with gr.Tab("Model & Results"):
             gr.Markdown("**Local model version:** "+str(service.model_info()["model_version"]))
             gr.Markdown(T["about_text"])
-        with gr.Tab(T["how"]):gr.Markdown(T["how_text"])
+        with gr.Tab("Guide"):gr.Markdown(T["how_text"])
         gr.Markdown(T["privacy"])
         gr.Markdown(T["ethics"])
     return demo

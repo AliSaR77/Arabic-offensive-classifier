@@ -19,6 +19,12 @@ body,
   --button-secondary-background-fill-hover: #edf3fa !important;
   --button-secondary-text-color: #1e293b !important;
   --button-secondary-border-color: #b8c5d6 !important;
+  --table-even-background-fill: #f8fbff !important;
+  --table-odd-background-fill: #edf5ff !important;
+  --table-row-focus: #dbeafe !important;
+  --table-text-color: #17243a !important;
+  --table-border-color: #c7d5e5 !important;
+  --border-color-primary: #c7d5e5 !important;
   background: #f3f6fb !important;
   color: #152238 !important;
 }
@@ -198,12 +204,39 @@ textarea,
 }
 .notice.error { color: #8f1d1d !important; background: #fff1f2 !important; border-color: #fecdd3 !important; }
 
+.two-branch-output { margin-top: 12px; }
+.branch-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.branch-card { position: relative; min-height: 190px; padding: 20px; border: 1px solid #d8e1ec; border-radius: 16px; background: #ffffff; }
+.branch-card:not(:last-child)::after { content: "→"; position: absolute; right: -19px; top: 75px; z-index: 2; color: #64748b; font-size: 24px; font-weight: 800; }
+.branch-card span { display: block; color: #64748b !important; font-size: 11px; font-weight: 850; letter-spacing: .09em; margin-bottom: 10px; }
+.branch-card h3 { margin: 0 0 14px; font-size: 25px; }
+.branch-card p { color: #52647b !important; margin: 7px 0; }
+.sentence-branch { border-top: 5px solid #2563eb; }
+.context-branch { border-top: 5px solid #d97706; }
+.fusion-branch { border-top: 5px solid #7c3aed; background: #faf8ff; }
+.skipped-branch { border-top: 5px solid #94a3b8; background: #f8fafc; }
+.fallback-branch { border-top: 5px solid #15803d; }
+.research-boundary { margin: 14px 0 0; padding: 12px 14px; color: #5b3b10 !important; background: #fffbeb; border: 1px solid #fde68a; border-radius: 11px; }
+
 .gradio-container .prose { color: #334155 !important; }
 .gradio-container .prose h1,
 .gradio-container .prose h2,
 .gradio-container .prose h3 { color: #10213a !important; }
 .gradio-container .prose a { color: #1d4ed8 !important; }
 .gradio-container table { background: #ffffff !important; color: #1e293b !important; }
+.gradio-container table thead,
+.gradio-container table th {
+  background: #dfeeff !important;
+  color: #10213a !important;
+}
+.gradio-container table tbody tr:nth-child(odd),
+.gradio-container table tbody tr:nth-child(odd) td { background: #f8fbff !important; }
+.gradio-container table tbody tr:nth-child(even),
+.gradio-container table tbody tr:nth-child(even) td { background: #edf5ff !important; }
+.gradio-container table td,
+.gradio-container table td span,
+.gradio-container table th,
+.gradio-container table th span { color: #17243a !important; }
 .gradio-container table td { vertical-align: top !important; }
 .gradio-container table td:nth-child(3) {
   direction: rtl !important;
@@ -227,4 +260,6 @@ footer { display: none !important; }
   .hero h1 { font-size: 32px; }
   .probability-grid { grid-template-columns: 1fr; }
   .result { padding: 19px; }
+  .branch-flow { grid-template-columns: 1fr; }
+  .branch-card:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -23px; }
 }

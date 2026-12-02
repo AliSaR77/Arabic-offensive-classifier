@@ -13,3 +13,9 @@
 - Removed personal paths, caches, credentials, raw restricted data, and model
   weights that are unsuitable for ordinary Git history.
 - Added automated repository validation for GitHub Actions.
+- Added the isolated two-branch website module with five contextual word
+  centroids, frozen fusion inference, explicit Branch 1 fallback, and the
+  protected 40-sentence evaluation outputs.
+- Added separate Word Trace and Research Evidence tabs, improved light-table
+  readability, and simplified batch results with automatic sentence-column
+  selection.

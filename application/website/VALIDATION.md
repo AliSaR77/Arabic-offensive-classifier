@@ -1,31 +1,46 @@
 # Validation
 
-## Context-tracing extension
+## Approved website module
 
-- Generated 3,176 word–sentence evidence rows from the frozen workbook.
-- Generated a deterministic 120-row two-reviewer case-study sample.
-- Verified exact-word search, result limiting and UTF-8 evidence export manually.
-- Verified that absent predictions remain empty when no real model is installed.
-- Added automated tests for unavailable-model search, live prediction filling and export.
-- Added Python syntax validation for the application and research modules.
+- The original Experiment 5 single-sentence classifier remains isolated from
+  the two-branch proof of concept.
+- Branch 2 supports only `كلب`, `خنزير`, `عبد`, `منحرف`, and `وسخ`. If no
+  supported word is present, the interface explicitly skips Branch 2 and uses
+  the Branch 1 result without fusion.
+- The compact deployable artifacts contain two contextual centroids per word
+  and the frozen two-feature logistic fusion parameters. Model weights are not
+  committed.
+- The committed Word Trace evidence contains 1,001 word–sentence occurrences
+  across eight reviewed words, with exact-word search, result limiting, PCA
+  display when coordinates exist, and UTF-8 export.
+- Batch upload now prefers a column named `sentence` and presents a compact
+  preview while preserving the complete downloadable results.
 
-Pending runtime validation:
+## Automated and runtime validation
 
-- Full Gradio UI test after project dependencies are installed.
-- Prediction and integrated-gradient parity after the selected local model bundle is installed.
-- Original/fine-tuned PCA display after the contextual notebook exports occurrence-level coordinates.
-- Independent human review and agreement recording for the contextual lexicon.
+- `python -m pytest -q application/website/tests`: **34 passed, 2 skipped**.
+- Repository validation passed for all 10 documented experiment folders.
+- Actual local Experiment 5 MARBERTv2 model and tokenizer loading succeeded on
+  CPU, and the Gradio application returned HTTP status 200.
+- The protected 40-sentence evaluation exactly reproduced the saved results:
 
-Validated on Python 3.12 with Gradio 5.50.0 in the supplied environment.
+| Method | Accuracy | OFF precision | OFF recall | OFF F1 | Errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sentence branch | 0.825 | 0.7407 | 1.0000 | 0.8511 | 7 |
+| Context branch | 0.875 | 0.8947 | 0.8500 | 0.8718 | 5 |
+| Combined model | **0.925** | **0.8696** | **1.0000** | **0.9302** | **3** |
 
-- `python -m pytest -q --disable-warnings`: **27 passed, 2 skipped**.
-- Actual Gradio HTTP startup test returned status 200 and checked both analysis buttons are disabled without model/preprocessing.
-- Arabic UI configuration, result escaping, test-only callbacks, input rejection, unavailable service rejection, probability checks, strict saved label mapping, offline loader flags, evaluation-mode call, one-time loading and CPU selection are covered.
-- CSV/XLSX reads, row ordering, invalid rows, row limits, output-column collision rejection and spreadsheet-formula export protection are covered.
-- Python modules compile successfully.
-- The exact preprocessing was recovered from `SDP2_01_Data_Preparation.ipynb` cells 17 and 21, installed as `training_preprocessing.py`, and checked directly against representative placeholder, whitespace, diacritic, Tatweel, and Alef-variant cases.
-- Two opt-in real-model tests remain pending until the actual local model files and notebook reference outputs are available together.
+- The exact preprocessing was recovered from `SDP2_01_Data_Preparation.ipynb`
+  and checked against representative placeholders, whitespace, diacritics,
+  Tatweel, and Alef variants.
+- CSV/XLSX validation, row ordering, invalid rows, limits, result-column
+  collisions, formula-safe exports, automatic sentence-column selection, and
+  compact previews are covered by tests.
 
-Not validated here: real model or tokenizer loading, real CPU/GPU inference, notebook parity, real model quality, browser-rendered appearance, native browser Arabic controls, or live batch download through a browser. Browser binaries could not be downloaded in this restricted environment. Gradio deprecation warnings are expected for the pinned 5.x interface APIs; the package deliberately does not target Gradio 6.
+The two opt-in integration tests remain skipped in ordinary CI because they
+require the private checkpoint and notebook reference files. Gradio 5.x emits
+known deprecation warnings for APIs scheduled to change in version 6.
 
-Mocks are confined to tests and do not produce production predictions. The original model weights are not packaged; the verified preprocessing is packaged and versioned. See README.md for the remaining integration checklist and commands.
+This is a five-word proof of concept based on 60 reviewed development examples
+and a constructed 40-sentence test set. It is not evidence of universal
+improvement across unseen words, sources, or dialects.

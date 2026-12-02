@@ -1,6 +1,19 @@
-from app import create_app, analyze_text, result_card
+from app import create_app, analyze_text, result_card, choose_text_column, make_batch_preview
 from config import Settings
 from model_service import OffensiveLanguageClassifier
+import pandas as pd
+
+def test_batch_defaults_to_sentence_and_has_compact_preview():
+    frame = pd.DataFrame({
+        "sample_id": [1], "sentence": ["مرحبا"], "expected_interpretation": ["NOT"],
+        "model_prediction": ["NOT"], "off_probability": [0.1], "processing_error": [""],
+        "not_probability": [0.9], "model_confidence": [0.9], "low_confidence": [False],
+        "processed_text": ["مرحبا"], "model_version": ["test"],
+    })
+    assert choose_text_column(frame) == "sentence"
+    preview = make_batch_preview(frame, "sentence")
+    assert list(preview.columns) == ["Sample ID", "Sentence", "Expected label", "Model prediction", "OFF probability", "Correct"]
+    assert preview.iloc[0]["Correct"] == "Yes"
 
 def test_unavailable_ui(tmp_path):
     service=OffensiveLanguageClassifier(Settings(model_dir=tmp_path/"missing"));service.load()

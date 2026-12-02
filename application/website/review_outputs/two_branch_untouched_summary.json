@@ -1,0 +1,38 @@
+{
+  "sentence_branch": {
+    "accuracy": 0.825,
+    "off_precision": 0.7407407407407407,
+    "off_recall": 1.0,
+    "off_f1": 0.851063829787234,
+    "correct": 33,
+    "errors": 7,
+    "tp": 20,
+    "tn": 13,
+    "fp": 7,
+    "fn": 0
+  },
+  "context_branch": {
+    "accuracy": 0.875,
+    "off_precision": 0.8947368421052632,
+    "off_recall": 0.85,
+    "off_f1": 0.8717948717948718,
+    "correct": 35,
+    "errors": 5,
+    "tp": 17,
+    "tn": 18,
+    "fp": 2,
+    "fn": 3
+  },
+  "combined_model": {
+    "accuracy": 0.925,
+    "off_precision": 0.8695652173913043,
+    "off_recall": 1.0,
+    "off_f1": 0.9302325581395349,
+    "correct": 37,
+    "errors": 3,
+    "tp": 20,
+    "tn": 17,
+    "fp": 3,
+    "fn": 0
+  }
+}

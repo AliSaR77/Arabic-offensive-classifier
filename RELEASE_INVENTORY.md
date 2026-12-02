@@ -13,7 +13,8 @@ row-level predictions, and repository validation tools.
 - Contextual-embedding metrics and selected context tables.
 - Reviewed hidden-meaning evidence, fusion outputs, and the protected
   40-sentence proof-of-concept test set.
-- Website source, configuration example, research data, and tests.
+- Website source, configuration example, compact two-branch centroids and
+  fusion parameters, word-tracing research data, evaluation outputs, and tests.
 - Final report in DOCX and PDF; presentation in PPTX and PDF; two MP4
   architecture animations.
 - A continuous-integration check for structure, notebook validity, oversized

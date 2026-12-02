@@ -17,6 +17,7 @@ class Settings:
     batch_size: int = field(default_factory=lambda: int(os.getenv("BATCH_SIZE", "16")))
     low_confidence: float = field(default_factory=lambda: float(os.getenv("LOW_CONFIDENCE_THRESHOLD", "0.65")))
     word_trace_data: Path = field(default_factory=lambda: Path(os.getenv("WORD_TRACE_DATA", str(ROOT / "research_data/word_trace_evidence.csv"))).resolve())
+    two_branch_artifacts: Path = field(default_factory=lambda: Path(os.getenv("TWO_BRANCH_ARTIFACTS", str(ROOT / "two_branch_artifacts"))).resolve())
     def __post_init__(self):
         if self.device not in {"auto", "cpu", "cuda"}: raise ValueError("Invalid DEVICE")
         if min(self.max_chars, self.max_rows, self.max_file_mb, self.batch_size) <= 0: raise ValueError("Limits must be positive")

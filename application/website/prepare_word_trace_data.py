@@ -1,7 +1,7 @@
 """Build the sentence-level evidence table used by the research interface.
 
 This script never invents predictions or explanations.  It copies gold labels and
-provenance from the frozen project workbook.  Prediction, attribution and PCA
+provenance from the frozen project workbook. Prediction and PCA
 columns remain empty until they are produced by the corresponding model run.
 """
 from __future__ import annotations

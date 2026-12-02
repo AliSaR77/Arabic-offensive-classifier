@@ -57,3 +57,17 @@ Then run the website tests:
 ```bash
 pytest application/website/tests -q
 ```
+
+The deployable two-branch artifacts can be rebuilt from the reviewed Experiment
+5 evidence by running:
+
+```bash
+python application/website/build_two_branch_artifacts.py
+```
+
+With the authorized local Experiment 5 checkpoint installed, reproduce the
+protected 40-sentence evaluation using:
+
+```bash
+python application/website/evaluate_two_branch_test.py
+```

@@ -1,0 +1,18 @@
+{
+  "status": "proof_of_concept",
+  "eligible_words": [
+    "خنزير",
+    "عبد",
+    "كلب",
+    "منحرف",
+    "وسخ"
+  ],
+  "training_examples": 60,
+  "seed": 42,
+  "embedding_space": "Fine-tuned Experiment 5 MARBERTv2, 768 dimensions",
+  "features": [
+    "sentence_logit",
+    "context_score"
+  ],
+  "limitation": "Validated only on five words and a 40-sentence constructed test set."
+}

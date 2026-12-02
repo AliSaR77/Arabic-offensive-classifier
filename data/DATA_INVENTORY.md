@@ -1,14 +1,18 @@
-# Dataset inventory
+# Release Data Inventory
 
-The experiments use Arabic offensive-language datasets and the MLMA task labels described in the project notebooks and paper-reproduction documentation.
+This public-release repository does not contain the full 71,585-row corpus or
+the internal 635 MB workbook. The raw sources have different redistribution
+terms and include social-media text, so they must be obtained from their
+official releases and stored locally under the ignored `data/raw/` directory.
 
-For each local dataset copy, record:
+The repository includes the material needed to audit the reported experiments:
 
-- official source and version;
-- access or licence conditions;
-- download date and SHA-256 checksum;
-- expected row count and columns;
-- preprocessing and label-mapping version;
-- split-manifest path and random seed.
+- `manifests/dataset_catalog.csv`: source-level row counts and provenance.
+- Experiment 5: manually reviewed hidden-meaning evidence and an untouched
+  40-sentence proof-of-concept test set.
+- Experiment 6: frozen MLMA split files.
+- Experiments 6–10: row-level predictions, summaries, run metadata, logs, and
+  analysis notebooks where redistribution permits.
 
-The raw dataset is intentionally kept outside GitHub until redistribution permission is confirmed.
+All paths in notebooks are intended to be changed in a single setup cell. No
+file in this release depends on a contributor's personal computer path.

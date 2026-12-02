@@ -1,0 +1,2 @@
+macro_f1_difference_full_minus_frozen,paired_bootstrap_95_ci_low,paired_bootstrap_95_ci_high,full_correct_frozen_wrong,frozen_correct_full_wrong,exact_mcnemar_p_value,bootstrap_samples
+0.13189,0.12147,0.14193,1213,271,0.0,2000

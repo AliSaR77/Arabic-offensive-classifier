@@ -1,0 +1,154 @@
+﻿review_id,lr_prediction,marbert_prediction,hidden_category
+ANNOTATOR_SENTIMENT-LEXICAL_ADVANTAGE_CANDIDATE-01,"[""indifference""]","[""anger"", ""disgust"", ""indifference"", ""sadness"", ""shock""]",lexical_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-01,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-02,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-03,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-04,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-05,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-06,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-07,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-08,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-09,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-10,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-11,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-12,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-13,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-14,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-15,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-16,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-17,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-18,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-19,"[""indirect""]","[""direct""]",contextual_advantage_candidate
+DIRECTNESS-CONTEXTUAL_ADVANTAGE_CANDIDATE-20,"[""direct""]","[""indirect""]",contextual_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-01,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-02,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-03,"[""direct""]","[""indirect""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-04,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-05,"[""direct""]","[""indirect""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-06,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-07,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-08,"[""direct""]","[""indirect""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-09,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-10,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-11,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-12,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-13,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-14,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-15,"[""direct""]","[""indirect""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-16,"[""direct""]","[""indirect""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-17,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-18,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-19,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+DIRECTNESS-LEXICAL_ADVANTAGE_CANDIDATE-20,"[""indirect""]","[""direct""]",lexical_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-01,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-02,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-03,"[""abusive"", ""normal"", ""offensive""]","[""offensive""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-04,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-05,"[""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-06,"[""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-07,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-08,"[""disrespectful"", ""offensive""]","[""abusive"", ""hateful""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-09,"[""abusive"", ""offensive""]","[""abusive"", ""hateful""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-10,"[""disrespectful"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-11,"[""abusive"", ""disrespectful"", ""normal""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-12,"[""disrespectful"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-13,"[""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-14,"[""abusive"", ""disrespectful"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-15,"[""abusive"", ""disrespectful"", ""offensive""]","[""disrespectful"", ""offensive""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-16,"[""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-17,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-18,"[""disrespectful"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-19,"[""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-CONTEXTUAL_ADVANTAGE_CANDIDATE-20,"[""abusive"", ""normal"", ""offensive""]","[""normal""]",contextual_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-01,"[""offensive""]","[""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-02,"[""abusive"", ""offensive""]","[""abusive"", ""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-03,"[""offensive""]","[""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-04,"[""offensive""]","[""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-05,"[""offensive""]","[""abusive"", ""hateful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-06,"[""abusive"", ""offensive""]","[""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-07,"[""abusive"", ""offensive""]","[""disrespectful"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-08,"[""offensive""]","[""normal"", ""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-09,"[""abusive"", ""offensive""]","[""offensive""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-10,"[""offensive""]","[""abusive"", ""hateful""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-11,"[""offensive""]","[""abusive"", ""hateful""]",lexical_advantage_candidate
+HOSTILITY-LEXICAL_ADVANTAGE_CANDIDATE-12,"[""offensive""]","[""abusive"", ""hateful""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-01,"[""origin""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-02,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-03,"[""other""]","[""origin""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-04,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-05,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-06,"[""gender""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-07,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-08,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-09,"[""other""]","[""religion""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-10,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-11,"[""other""]","[""origin""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-12,"[""other""]","[""origin""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-13,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-14,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-15,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-16,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-17,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-18,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-19,"[""origin""]","[""other""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-CONTEXTUAL_ADVANTAGE_CANDIDATE-20,"[""other""]","[""gender""]",contextual_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-01,"[""origin""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-02,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-03,"[""origin""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-04,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-05,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-06,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-07,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-08,"[""gender""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-09,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-10,"[""origin""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-11,"[""other""]","[""origin""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-12,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-13,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-14,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-15,"[""origin""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-16,"[""other""]","[""origin""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-17,"[""gender""]","[""other""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-18,"[""other""]","[""gender""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-19,"[""other""]","[""origin""]",lexical_advantage_candidate
+TARGET_ATTRIBUTE-LEXICAL_ADVANTAGE_CANDIDATE-20,"[""origin""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-01,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-02,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-03,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-04,"[""muslims""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-05,"[""individual""]","[""women""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-06,"[""other""]","[""women""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-07,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-08,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-09,"[""individual""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-10,"[""individual""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-11,"[""individual""]","[""women""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-12,"[""women""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-13,"[""individual""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-14,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-15,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-16,"[""arabs""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-17,"[""individual""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-18,"[""women""]","[""other""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-19,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-CONTEXTUAL_ADVANTAGE_CANDIDATE-20,"[""other""]","[""individual""]",contextual_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-01,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-02,"[""individual""]","[""women""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-03,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-04,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-05,"[""african_descent""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-06,"[""women""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-07,"[""women""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-08,"[""individual""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-09,"[""individual""]","[""women""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-10,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-11,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-12,"[""other""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-13,"[""women""]","[""individual""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-14,"[""women""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-15,"[""women""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-16,"[""women""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-17,"[""indian/hindu""]","[""other""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-18,"[""other""]","[""women""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-19,"[""african_descent""]","[""refugees""]",lexical_advantage_candidate
+TARGET_GROUP-LEXICAL_ADVANTAGE_CANDIDATE-20,"[""arabs""]","[""other""]",lexical_advantage_candidate

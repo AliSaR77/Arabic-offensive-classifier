@@ -1,0 +1,9 @@
+﻿word,human_not,human_off,manual_label_silhouette_cosine,off_not_centroid_cosine_distance,loo_nearest_centroid_scored,loo_nearest_centroid_accuracy,centroid_reliability
+كلب,4,8,0.2647281587123871,0.05551445484161377,12,0.8333333333333334,Usable PoC
+خنزير,3,9,0.3515230119228363,0.03674203157424927,12,0.75,Usable PoC
+عبد,8,4,0.5209453701972961,0.15299361944198608,12,0.9166666666666666,Usable PoC
+خال,10,2,0.20748548209667206,0.07331633567810059,12,0.75,Insufficient minority examples
+خيار,10,1,,0.09594094753265381,10,0.8,Insufficient minority examples
+منحرف,7,5,0.3545609712600708,0.03970414400100708,12,0.9166666666666666,Usable PoC
+خنازير,0,12,,,0,,Insufficient minority examples
+وسخ,7,5,0.31767192482948303,0.04552268981933594,12,0.8333333333333334,Usable PoC

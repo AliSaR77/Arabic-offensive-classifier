@@ -1,0 +1,18 @@
+{
+  "corpus_rows": 71585,
+  "embedding_occurrences": 653615,
+  "selected_words": [
+    "كلب",
+    "خنزير",
+    "عبد",
+    "خال",
+    "خيار",
+    "منحرف",
+    "خنازير",
+    "وسخ"
+  ],
+  "selected_occurrences": 1001,
+  "human_review_rows": 95,
+  "method": "Per-word PCA fitted jointly to original and fine-tuned contextual vectors.",
+  "warning": "PCA and clustering show label separation, not semantic understanding. Human review and model-error evidence remain necessary."
+}

@@ -1,0 +1,27 @@
+{
+  "task": "hostility",
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "seed": 42,
+  "macro_f1": 0.44624680394210764,
+  "micro_f1": 0.5648414985590778,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-420",
+  "best_validation_macro_f1": 0.2822276145149672,
+  "labels": [
+    "abusive",
+    "disrespectful",
+    "fearful",
+    "hateful",
+    "normal",
+    "offensive"
+  ],
+  "thresholds": {
+    "abusive": 0.20000000000000004,
+    "disrespectful": 0.25000000000000006,
+    "fearful": 0.5000000000000001,
+    "hateful": 0.5000000000000001,
+    "normal": 0.15000000000000002,
+    "offensive": 0.30000000000000004
+  }
+}

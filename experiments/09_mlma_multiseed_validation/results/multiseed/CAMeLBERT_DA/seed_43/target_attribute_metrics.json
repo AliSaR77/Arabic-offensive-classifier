@@ -1,0 +1,41 @@
+{
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "task": "target_attribute",
+  "seed": 43,
+  "macro_f1": 0.542417510232407,
+  "micro_f1": 0.5850746268656717,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.46682636157970603,
+  "labels": [
+    "disability",
+    "gender",
+    "origin",
+    "other",
+    "religion"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.1159717511563074,
+      "val_macro_f1": 0.4402405180388529
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7746098669511932,
+      "val_macro_f1": 0.46682636157970603
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5568113740356195,
+      "val_macro_f1": 0.45914537151067325
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3605254841968417,
+      "val_macro_f1": 0.4655376876838848
+    }
+  ],
+  "smoke_test": false
+}

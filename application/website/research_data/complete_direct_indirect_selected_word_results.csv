@@ -1,0 +1,4 @@
+﻿offense_type,examples,accuracy,mean_off_probability,predicted_off,predicted_not
+Direct Offensive,122,0.9918032786885246,0.9453592733606557,121,1
+Indirect Offensive,145,0.9793103448275862,0.9287234178620689,142,3
+Not Offensive,138,0.38405797101449274,0.5990284377405797,85,53

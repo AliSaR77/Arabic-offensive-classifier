@@ -1,0 +1,9 @@
+{
+  "scope": "Arabic only",
+  "seed": 42,
+  "sklearn_version": "1.6.1",
+  "summary_rows": 20,
+  "prediction_rows": 6144,
+  "metric_mismatches": 0,
+  "scientific_boundary": "Reconstruction on new frozen seed-42 splits; not the unavailable original paper split."
+}

@@ -1,0 +1,41 @@
+{
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "task": "target_attribute",
+  "seed": 43,
+  "macro_f1": 0.5466150837801932,
+  "micro_f1": 0.5552238805970149,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.5081771188366281,
+  "labels": [
+    "disability",
+    "gender",
+    "origin",
+    "other",
+    "religion"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.09278638448034,
+      "val_macro_f1": 0.4458939093638089
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7373192526754879,
+      "val_macro_f1": 0.5081771188366281
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5038115843420937,
+      "val_macro_f1": 0.5030267267981344
+    },
+    {
+      "epoch": 4,
+      "loss": 0.29839134628751446,
+      "val_macro_f1": 0.4813142648363693
+    }
+  ],
+  "smoke_test": false
+}

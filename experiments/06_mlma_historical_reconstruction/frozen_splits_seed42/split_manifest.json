@@ -1,0 +1,131 @@
+{
+  "protocol": "Arabic-only MLMA normalized-text-group-aware 80/10/10 split",
+  "seed": 42,
+  "proportions": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "source_file": "/content/drive/MyDrive/SDP2_MLMA_Clean/ar_dataset.csv",
+  "source_sha256": "8ece80926bff4296d3843090a2103f14216e066ff3ff2290109ec9aeb7c1cb87",
+  "master_rows": 3353,
+  "rows_by_split": {
+    "train": 2683,
+    "validation": 335,
+    "test": 335
+  },
+  "directness_eligible_rows": 2438,
+  "normalized_duplicate_groups": 3350,
+  "cross_split_duplicate_group_overlaps": {
+    "train-validation": 0,
+    "train-test": 0,
+    "validation-test": 0
+  },
+  "task_files": [
+    {
+      "task": "directness",
+      "split": "train",
+      "rows": 2048,
+      "file": "directness/train.csv",
+      "sha256": "0532c6201733be4f93aba3a61d97e85c5deb182306d08ad22027899e62e753a3"
+    },
+    {
+      "task": "directness",
+      "split": "validation",
+      "rows": 194,
+      "file": "directness/validation.csv",
+      "sha256": "e0d219d2cd9d0a03fda7848122a9bb26e6c1355460c8ec8674b31373bc55a945"
+    },
+    {
+      "task": "directness",
+      "split": "test",
+      "rows": 196,
+      "file": "directness/test.csv",
+      "sha256": "a43128ce054c16adaab6537f7aa764ddc38b3e292fc19626122f62bb3be6a9bd"
+    },
+    {
+      "task": "hostility",
+      "split": "train",
+      "rows": 2683,
+      "file": "hostility/train.csv",
+      "sha256": "ef139e203d1fa023827d17731e13c2e9b87e9e906f0f23373df0fa84fad0e4ff"
+    },
+    {
+      "task": "hostility",
+      "split": "validation",
+      "rows": 335,
+      "file": "hostility/validation.csv",
+      "sha256": "5276caee7a3fdedd105246e33b796989349ffff1362fecd2029ad923011c67dc"
+    },
+    {
+      "task": "hostility",
+      "split": "test",
+      "rows": 335,
+      "file": "hostility/test.csv",
+      "sha256": "7af361f10d267e52ec6b3b8bc190ae460f23f2d736e92ecad05cdca3bb4e4e14"
+    },
+    {
+      "task": "target_attribute",
+      "split": "train",
+      "rows": 2683,
+      "file": "target_attribute/train.csv",
+      "sha256": "ef139e203d1fa023827d17731e13c2e9b87e9e906f0f23373df0fa84fad0e4ff"
+    },
+    {
+      "task": "target_attribute",
+      "split": "validation",
+      "rows": 335,
+      "file": "target_attribute/validation.csv",
+      "sha256": "5276caee7a3fdedd105246e33b796989349ffff1362fecd2029ad923011c67dc"
+    },
+    {
+      "task": "target_attribute",
+      "split": "test",
+      "rows": 335,
+      "file": "target_attribute/test.csv",
+      "sha256": "7af361f10d267e52ec6b3b8bc190ae460f23f2d736e92ecad05cdca3bb4e4e14"
+    },
+    {
+      "task": "target_group",
+      "split": "train",
+      "rows": 2683,
+      "file": "target_group/train.csv",
+      "sha256": "ef139e203d1fa023827d17731e13c2e9b87e9e906f0f23373df0fa84fad0e4ff"
+    },
+    {
+      "task": "target_group",
+      "split": "validation",
+      "rows": 335,
+      "file": "target_group/validation.csv",
+      "sha256": "5276caee7a3fdedd105246e33b796989349ffff1362fecd2029ad923011c67dc"
+    },
+    {
+      "task": "target_group",
+      "split": "test",
+      "rows": 335,
+      "file": "target_group/test.csv",
+      "sha256": "7af361f10d267e52ec6b3b8bc190ae460f23f2d736e92ecad05cdca3bb4e4e14"
+    },
+    {
+      "task": "annotator_sentiment",
+      "split": "train",
+      "rows": 2683,
+      "file": "annotator_sentiment/train.csv",
+      "sha256": "ef139e203d1fa023827d17731e13c2e9b87e9e906f0f23373df0fa84fad0e4ff"
+    },
+    {
+      "task": "annotator_sentiment",
+      "split": "validation",
+      "rows": 335,
+      "file": "annotator_sentiment/validation.csv",
+      "sha256": "5276caee7a3fdedd105246e33b796989349ffff1362fecd2029ad923011c67dc"
+    },
+    {
+      "task": "annotator_sentiment",
+      "split": "test",
+      "rows": 335,
+      "file": "annotator_sentiment/test.csv",
+      "sha256": "7af361f10d267e52ec6b3b8bc190ae460f23f2d736e92ecad05cdca3bb4e4e14"
+    }
+  ]
+}

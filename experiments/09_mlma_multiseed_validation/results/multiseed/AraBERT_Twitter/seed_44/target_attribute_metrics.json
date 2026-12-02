@@ -1,0 +1,46 @@
+{
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "task": "target_attribute",
+  "seed": 44,
+  "macro_f1": 0.5344075561258986,
+  "micro_f1": 0.6,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.5257848000794709,
+  "labels": [
+    "disability",
+    "gender",
+    "origin",
+    "other",
+    "religion"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.027086613078912,
+      "val_macro_f1": 0.5046637603554791
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7093229664578324,
+      "val_macro_f1": 0.4729815744410898
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5540454625373795,
+      "val_macro_f1": 0.521696577366858
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4134257118261996,
+      "val_macro_f1": 0.5257848000794709
+    },
+    {
+      "epoch": 5,
+      "loss": 0.32096026163725627,
+      "val_macro_f1": 0.5248455060991251
+    }
+  ],
+  "smoke_test": false
+}

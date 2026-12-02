@@ -1,0 +1,16 @@
+﻿task,split,rows
+directness,train,2048
+directness,validation,194
+directness,test,196
+hostility,train,2683
+hostility,validation,335
+hostility,test,335
+target_attribute,train,2683
+target_attribute,validation,335
+target_attribute,test,335
+target_group,train,2683
+target_group,validation,335
+target_group,test,335
+annotator_sentiment,train,2683
+annotator_sentiment,validation,335
+annotator_sentiment,test,335

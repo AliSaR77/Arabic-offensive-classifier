@@ -1,0 +1,50 @@
+{
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "task": "target_group",
+  "seed": 43,
+  "macro_f1": 0.40855724264564924,
+  "micro_f1": 0.7253731343283583,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.3879037224455365,
+  "labels": [
+    "african_descent",
+    "arabs",
+    "asians",
+    "christian",
+    "gay",
+    "immigrants",
+    "indian/hindu",
+    "individual",
+    "jews",
+    "muslims",
+    "other",
+    "refugees",
+    "special_needs",
+    "women"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4276620114133471,
+      "val_macro_f1": 0.28554091902929113
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7044458018527144,
+      "val_macro_f1": 0.3879037224455365
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5057002847925538,
+      "val_macro_f1": 0.364578169149898
+    },
+    {
+      "epoch": 4,
+      "loss": 0.35678545837955816,
+      "val_macro_f1": 0.3728379806621777
+    }
+  ],
+  "smoke_test": false
+}

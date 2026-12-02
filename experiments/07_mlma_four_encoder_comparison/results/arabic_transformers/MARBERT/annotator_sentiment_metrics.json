@@ -1,0 +1,29 @@
+{
+  "task": "annotator_sentiment",
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "seed": 42,
+  "macro_f1": 0.27788415906256586,
+  "micro_f1": 0.4868532654792197,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-420",
+  "best_validation_macro_f1": 0.14645224589847147,
+  "labels": [
+    "anger",
+    "confusion",
+    "disgust",
+    "fear",
+    "indifference",
+    "sadness",
+    "shock"
+  ],
+  "thresholds": {
+    "anger": 0.15000000000000002,
+    "confusion": 0.5000000000000001,
+    "disgust": 0.25000000000000006,
+    "fear": 0.5000000000000001,
+    "indifference": 0.15000000000000002,
+    "sadness": 0.15000000000000002,
+    "shock": 0.20000000000000004
+  }
+}

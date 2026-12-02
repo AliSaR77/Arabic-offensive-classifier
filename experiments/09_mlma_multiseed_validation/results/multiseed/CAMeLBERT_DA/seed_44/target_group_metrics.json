@@ -1,0 +1,55 @@
+{
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "task": "target_group",
+  "seed": 44,
+  "macro_f1": 0.39281482747818525,
+  "micro_f1": 0.6985074626865672,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.40040175284336643,
+  "labels": [
+    "african_descent",
+    "arabs",
+    "asians",
+    "christian",
+    "gay",
+    "immigrants",
+    "indian/hindu",
+    "individual",
+    "jews",
+    "muslims",
+    "other",
+    "refugees",
+    "special_needs",
+    "women"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4594006559678487,
+      "val_macro_f1": 0.18355927177844986
+    },
+    {
+      "epoch": 2,
+      "loss": 0.793690792861439,
+      "val_macro_f1": 0.3518137361305959
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5238485006349427,
+      "val_macro_f1": 0.33402368843524627
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3459462768265179,
+      "val_macro_f1": 0.3895755300200987
+    },
+    {
+      "epoch": 5,
+      "loss": 0.23448683172907858,
+      "val_macro_f1": 0.40040175284336643
+    }
+  ],
+  "smoke_test": false
+}

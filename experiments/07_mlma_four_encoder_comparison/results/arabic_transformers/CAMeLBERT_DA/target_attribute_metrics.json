@@ -1,0 +1,19 @@
+{
+  "task": "target_attribute",
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "seed": 42,
+  "macro_f1": 0.5460485356711773,
+  "micro_f1": 0.6149253731343284,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-252",
+  "best_validation_macro_f1": 0.5131353837141436,
+  "labels": [
+    "disability",
+    "gender",
+    "origin",
+    "other",
+    "religion"
+  ],
+  "thresholds": null
+}

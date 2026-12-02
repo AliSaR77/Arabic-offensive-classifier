@@ -1,0 +1,11 @@
+Metric,Value,Meaning
+Reviewed sentences,95,Sentences manually labeled by the reviewer
+Model agreement with human review,78.9%,Model matched the human decision in 75 of 95 sentences
+Dataset agreement with human review,67.4%,Original dataset label matched the human decision in 64 of 95 sentences
+OFF precision,71.0%,Among model OFF predictions 71.0% were manually labeled OFF
+OFF recall,95.7%,The model found 44 of 46 manually labeled OFF sentences
+OFF F1-score,81.5%,Balance between OFF precision and recall
+Correct NOT,31,Human NOT and model NOT
+False positives,18,Human NOT but model OFF
+False negatives,2,Human OFF but model NOT
+Correct OFF,44,Human OFF and model OFF

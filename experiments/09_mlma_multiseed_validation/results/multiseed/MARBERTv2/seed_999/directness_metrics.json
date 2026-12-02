@@ -1,0 +1,23 @@
+{
+  "model": "MARBERTv2",
+  "checkpoint": "UBC-NLP/MARBERTv2",
+  "task": "directness",
+  "seed": 999,
+  "macro_f1": 0.4909862142099682,
+  "micro_f1": 0.53125,
+  "test_rows": 64,
+  "best_validation_macro_f1": 0.36599732262382867,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.68524169921875,
+      "val_macro_f1": 0.36599732262382867
+    }
+  ],
+  "smoke_test": true
+}

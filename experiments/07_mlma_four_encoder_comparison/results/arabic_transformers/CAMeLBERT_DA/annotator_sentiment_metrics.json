@@ -1,0 +1,29 @@
+{
+  "task": "annotator_sentiment",
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "seed": 42,
+  "macro_f1": 0.27839065753350545,
+  "micro_f1": 0.46568627450980393,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-420",
+  "best_validation_macro_f1": 0.14027753652065217,
+  "labels": [
+    "anger",
+    "confusion",
+    "disgust",
+    "fear",
+    "indifference",
+    "sadness",
+    "shock"
+  ],
+  "thresholds": {
+    "anger": 0.1,
+    "confusion": 0.1,
+    "disgust": 0.20000000000000004,
+    "fear": 0.5000000000000001,
+    "indifference": 0.30000000000000004,
+    "sadness": 0.1,
+    "shock": 0.25000000000000006
+  }
+}

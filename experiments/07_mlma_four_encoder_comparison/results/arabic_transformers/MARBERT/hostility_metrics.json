@@ -1,0 +1,27 @@
+{
+  "task": "hostility",
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "seed": 42,
+  "macro_f1": 0.43252258414595995,
+  "micro_f1": 0.5442307692307692,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-336",
+  "best_validation_macro_f1": 0.28971998143346456,
+  "labels": [
+    "abusive",
+    "disrespectful",
+    "fearful",
+    "hateful",
+    "normal",
+    "offensive"
+  ],
+  "thresholds": {
+    "abusive": 0.20000000000000004,
+    "disrespectful": 0.20000000000000004,
+    "fearful": 0.5000000000000001,
+    "hateful": 0.5000000000000001,
+    "normal": 0.15000000000000002,
+    "offensive": 0.40000000000000013
+  }
+}

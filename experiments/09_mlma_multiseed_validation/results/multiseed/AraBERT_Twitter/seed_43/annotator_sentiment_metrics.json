@@ -1,0 +1,56 @@
+{
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "task": "annotator_sentiment",
+  "seed": 43,
+  "macro_f1": 0.28795980476992467,
+  "micro_f1": 0.4666130329847144,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.30383693250187666,
+  "labels": [
+    "anger",
+    "confusion",
+    "disgust",
+    "fear",
+    "indifference",
+    "sadness",
+    "shock"
+  ],
+  "thresholds": {
+    "anger": 0.1,
+    "confusion": 0.5000000000000001,
+    "disgust": 0.30000000000000004,
+    "fear": 0.5000000000000001,
+    "indifference": 0.25000000000000006,
+    "sadness": 0.1,
+    "shock": 0.30000000000000004
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.44337747529858634,
+      "val_macro_f1": 0.2899307331583563
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3756609810959725,
+      "val_macro_f1": 0.2997294867612767
+    },
+    {
+      "epoch": 3,
+      "loss": 0.35354943484777496,
+      "val_macro_f1": 0.30383693250187666
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3199183779458205,
+      "val_macro_f1": 0.3024197603431355
+    },
+    {
+      "epoch": 5,
+      "loss": 0.29271605389104005,
+      "val_macro_f1": 0.29752964882175126
+    }
+  ],
+  "smoke_test": false
+}

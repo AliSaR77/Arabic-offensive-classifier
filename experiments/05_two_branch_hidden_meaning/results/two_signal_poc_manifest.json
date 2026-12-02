@@ -1,0 +1,24 @@
+{
+  "status": "proof_of_concept",
+  "eligible_words": [
+    "خنزير",
+    "عبد",
+    "كلب",
+    "منحرف",
+    "وسخ"
+  ],
+  "excluded_words": [
+    "خال",
+    "خنازير",
+    "خيار"
+  ],
+  "evaluation": "Three-fold word-and-label-stratified out-of-fold evaluation",
+  "centroid_rule": "Validation centroids use training-fold vectors only; training scores exclude the scored row",
+  "embedding_space": "Fine-tuned Experiment 5 contextual token vectors, 768 dimensions",
+  "fusion_features": [
+    "sentence classifier logit",
+    "OFF cosine similarity minus NOT cosine similarity"
+  ],
+  "fusion_model": "Standardized L2 logistic regression, C=0.1, no class weighting",
+  "warning": "Small selected sample; results are feasibility evidence, not final generalization performance."
+}

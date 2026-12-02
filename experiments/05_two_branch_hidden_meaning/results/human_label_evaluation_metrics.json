@@ -1,0 +1,13 @@
+{
+  "reviewed_examples": 95,
+  "accuracy": 0.7894736842105263,
+  "off_precision": 0.7096774193548387,
+  "off_recall": 0.9565217391304348,
+  "off_f1": 0.8148148148148148,
+  "true_not": 31,
+  "false_positive": 18,
+  "false_negative": 2,
+  "true_off": 44,
+  "dataset_human_agreement": 0.6736842105263158,
+  "model_human_agreement": 0.7894736842105263
+}

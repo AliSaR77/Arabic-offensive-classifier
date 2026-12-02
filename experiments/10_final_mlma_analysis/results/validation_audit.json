@@ -1,0 +1,16 @@
+{
+  "prediction_files_verified": 75,
+  "single_task_runs": 60,
+  "multitask_task_evaluations": 15,
+  "row_alignment": "passed for all models, seeds and tasks",
+  "scientific_run_errors": 0,
+  "log_findings": [
+    {
+      "log": "mlma-gpu-test-461.out",
+      "pattern": "can't open file"
+    }
+  ],
+  "known_infrastructure_issue": "Job 461 used an incorrect working path. It was corrected before the scientific jobs.",
+  "metric_rule": "Macro F1 uses labels present in the frozen test truth for single-label tasks and all true multilabel columns for multilabel tasks.",
+  "status": "PASS"
+}

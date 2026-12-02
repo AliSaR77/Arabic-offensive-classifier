@@ -1,0 +1,56 @@
+{
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "task": "annotator_sentiment",
+  "seed": 43,
+  "macro_f1": 0.25911274095823306,
+  "micro_f1": 0.47049312853678255,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.304924280218806,
+  "labels": [
+    "anger",
+    "confusion",
+    "disgust",
+    "fear",
+    "indifference",
+    "sadness",
+    "shock"
+  ],
+  "thresholds": {
+    "anger": 0.20000000000000004,
+    "confusion": 0.20000000000000004,
+    "disgust": 0.25000000000000006,
+    "fear": 0.5000000000000001,
+    "indifference": 0.15000000000000002,
+    "sadness": 0.1,
+    "shock": 0.20000000000000004
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4425991266256287,
+      "val_macro_f1": 0.2580882058595551
+    },
+    {
+      "epoch": 2,
+      "loss": 0.38237364980436506,
+      "val_macro_f1": 0.2914470935489902
+    },
+    {
+      "epoch": 3,
+      "loss": 0.35693033119397505,
+      "val_macro_f1": 0.28775004242861385
+    },
+    {
+      "epoch": 4,
+      "loss": 0.31099979144831497,
+      "val_macro_f1": 0.304924280218806
+    },
+    {
+      "epoch": 5,
+      "loss": 0.27123850725945975,
+      "val_macro_f1": 0.29117204473703306
+    }
+  ],
+  "smoke_test": false
+}

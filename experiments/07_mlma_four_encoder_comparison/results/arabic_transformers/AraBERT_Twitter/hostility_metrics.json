@@ -1,0 +1,27 @@
+{
+  "task": "hostility",
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "seed": 42,
+  "macro_f1": 0.42749667716220924,
+  "micro_f1": 0.5374280230326296,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-336",
+  "best_validation_macro_f1": 0.28483568612073284,
+  "labels": [
+    "abusive",
+    "disrespectful",
+    "fearful",
+    "hateful",
+    "normal",
+    "offensive"
+  ],
+  "thresholds": {
+    "abusive": 0.15000000000000002,
+    "disrespectful": 0.25000000000000006,
+    "fearful": 0.5000000000000001,
+    "hateful": 0.3500000000000001,
+    "normal": 0.30000000000000004,
+    "offensive": 0.40000000000000013
+  }
+}

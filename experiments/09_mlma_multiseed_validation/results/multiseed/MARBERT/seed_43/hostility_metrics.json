@@ -1,0 +1,49 @@
+{
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "task": "hostility",
+  "seed": 43,
+  "macro_f1": 0.43163804819936374,
+  "micro_f1": 0.5315457413249212,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.4444096693111374,
+  "labels": [
+    "abusive",
+    "disrespectful",
+    "fearful",
+    "hateful",
+    "normal",
+    "offensive"
+  ],
+  "thresholds": {
+    "abusive": 0.20000000000000004,
+    "disrespectful": 0.20000000000000004,
+    "fearful": 0.5000000000000001,
+    "hateful": 0.40000000000000013,
+    "normal": 0.15000000000000002,
+    "offensive": 0.20000000000000004
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5065159153725419,
+      "val_macro_f1": 0.4310039828518882
+    },
+    {
+      "epoch": 2,
+      "loss": 0.41330494376875104,
+      "val_macro_f1": 0.4444096693111374
+    },
+    {
+      "epoch": 3,
+      "loss": 0.3648332383128859,
+      "val_macro_f1": 0.4321564124611337
+    },
+    {
+      "epoch": 4,
+      "loss": 0.32212783875209944,
+      "val_macro_f1": 0.4393285485882765
+    }
+  ],
+  "smoke_test": false
+}

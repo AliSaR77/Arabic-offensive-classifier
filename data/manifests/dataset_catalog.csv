@@ -1,0 +1,9 @@
+dataset,not_count,off_count,total,platform_or_domain,dialect_or_region,repository_status
+AraTox,9286,23629,32915,Social media,"Gulf; Levantine; Nile Basin; North African; Yemeni; MSA",Acquire from official source
+YouTube Comments,6399,4678,11077,YouTube,"Multiple Arabic dialects",Acquire from official source
+OSACT 2022,5491,3065,8556,Twitter/X,"Dialectal Arabic and MSA",Acquire from official source
+T-HSAB,3771,2180,5951,Social media,"Tunisian Arabic",Acquire from official source
+L-HSAB,3570,2171,5741,Twitter/X,"Lebanese and Syrian Arabic",Acquire from official source
+MPOLD,3324,675,3999,"Twitter/X; Facebook; YouTube","Dialectal Arabic news comments",Acquire from official source
+MLMA Arabic,914,2432,3346,Twitter/X,"Arabic multi-aspect data",Frozen research splits included
+Total,32755,38830,71585,Seven sources,Multiple Arabic varieties,Unified private corpus not committed

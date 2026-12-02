@@ -1,0 +1,28 @@
+{
+  "task": "target_group",
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "seed": 42,
+  "macro_f1": 0.419483555758658,
+  "micro_f1": 0.7402985074626866,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-336",
+  "best_validation_macro_f1": 0.38407564272094064,
+  "labels": [
+    "african_descent",
+    "arabs",
+    "asians",
+    "christian",
+    "gay",
+    "immigrants",
+    "indian/hindu",
+    "individual",
+    "jews",
+    "muslims",
+    "other",
+    "refugees",
+    "special_needs",
+    "women"
+  ],
+  "thresholds": null
+}

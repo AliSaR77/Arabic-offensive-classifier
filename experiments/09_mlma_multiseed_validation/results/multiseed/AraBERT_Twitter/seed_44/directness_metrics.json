@@ -1,0 +1,38 @@
+{
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "task": "directness",
+  "seed": 44,
+  "macro_f1": 0.6317767042404723,
+  "micro_f1": 0.6428571428571429,
+  "test_rows": 196,
+  "best_validation_macro_f1": 0.6891025641025641,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6728324890136719,
+      "val_macro_f1": 0.684888829716416
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5954500436782837,
+      "val_macro_f1": 0.6891025641025641
+    },
+    {
+      "epoch": 3,
+      "loss": 0.4804038405418396,
+      "val_macro_f1": 0.6886035313001605
+    },
+    {
+      "epoch": 4,
+      "loss": 0.37477031350135803,
+      "val_macro_f1": 0.6745573159366263
+    }
+  ],
+  "smoke_test": false
+}

@@ -1,0 +1,38 @@
+{
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "task": "directness",
+  "seed": 44,
+  "macro_f1": 0.6581395348837209,
+  "micro_f1": 0.6632653061224489,
+  "test_rows": 196,
+  "best_validation_macro_f1": 0.6723245188979649,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6710567474365234,
+      "val_macro_f1": 0.6311885827509572
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5853278636932373,
+      "val_macro_f1": 0.6723245188979649
+    },
+    {
+      "epoch": 3,
+      "loss": 0.39433926343917847,
+      "val_macro_f1": 0.6493354598617757
+    },
+    {
+      "epoch": 4,
+      "loss": 0.19213491678237915,
+      "val_macro_f1": 0.6339330799691711
+    }
+  ],
+  "smoke_test": false
+}

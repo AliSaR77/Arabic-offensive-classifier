@@ -1,0 +1,51 @@
+{
+  "model": "MARBERTv2",
+  "checkpoint": "UBC-NLP/MARBERTv2",
+  "task": "annotator_sentiment",
+  "seed": 43,
+  "macro_f1": 0.2939108199315177,
+  "micro_f1": 0.5149006622516556,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.29907854869530137,
+  "labels": [
+    "anger",
+    "confusion",
+    "disgust",
+    "fear",
+    "indifference",
+    "sadness",
+    "shock"
+  ],
+  "thresholds": {
+    "anger": 0.1,
+    "confusion": 0.5000000000000001,
+    "disgust": 0.20000000000000004,
+    "fear": 0.5000000000000001,
+    "indifference": 0.3500000000000001,
+    "sadness": 0.15000000000000002,
+    "shock": 0.3500000000000001
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.48483262423958096,
+      "val_macro_f1": 0.2690284336182198
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3878681668568225,
+      "val_macro_f1": 0.29907854869530137
+    },
+    {
+      "epoch": 3,
+      "loss": 0.37027791674648014,
+      "val_macro_f1": 0.29663192630986485
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3463587178183453,
+      "val_macro_f1": 0.293416287926655
+    }
+  ],
+  "smoke_test": false
+}

@@ -1,0 +1,55 @@
+{
+  "model": "MARBERTv2",
+  "checkpoint": "UBC-NLP/MARBERTv2",
+  "task": "target_group",
+  "seed": 44,
+  "macro_f1": 0.3702674278073491,
+  "micro_f1": 0.7223880597014926,
+  "test_rows": 335,
+  "best_validation_macro_f1": 0.3168450114672685,
+  "labels": [
+    "african_descent",
+    "arabs",
+    "asians",
+    "christian",
+    "gay",
+    "immigrants",
+    "indian/hindu",
+    "individual",
+    "jews",
+    "muslims",
+    "other",
+    "refugees",
+    "special_needs",
+    "women"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.7038448715493792,
+      "val_macro_f1": 0.18075625897324804
+    },
+    {
+      "epoch": 2,
+      "loss": 0.8812599348879996,
+      "val_macro_f1": 0.2665848798515517
+    },
+    {
+      "epoch": 3,
+      "loss": 0.652252808213234,
+      "val_macro_f1": 0.30720767616956907
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4909590933294523,
+      "val_macro_f1": 0.3168450114672685
+    },
+    {
+      "epoch": 5,
+      "loss": 0.4026602129673674,
+      "val_macro_f1": 0.30131981754169934
+    }
+  ],
+  "smoke_test": false
+}

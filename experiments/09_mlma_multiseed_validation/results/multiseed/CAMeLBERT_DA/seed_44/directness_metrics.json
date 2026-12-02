@@ -1,0 +1,43 @@
+{
+  "model": "CAMeLBERT_DA",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-da",
+  "task": "directness",
+  "seed": 44,
+  "macro_f1": 0.6415133779264214,
+  "micro_f1": 0.6428571428571429,
+  "test_rows": 196,
+  "best_validation_macro_f1": 0.6880360205831904,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6803274154663086,
+      "val_macro_f1": 0.4483852623387507
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6206021308898926,
+      "val_macro_f1": 0.6325757575757576
+    },
+    {
+      "epoch": 3,
+      "loss": 0.4920402765274048,
+      "val_macro_f1": 0.6880360205831904
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3239962160587311,
+      "val_macro_f1": 0.6748343842285897
+    },
+    {
+      "epoch": 5,
+      "loss": 0.20616790652275085,
+      "val_macro_f1": 0.6672384219554031
+    }
+  ],
+  "smoke_test": false
+}

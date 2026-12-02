@@ -1,0 +1,135 @@
+{
+  "best_encoder_by_task": [
+    {
+      "task": "directness",
+      "best_single_task_encoder": "MARBERTv2",
+      "macro_f1_mean": 0.6712499295218387,
+      "macro_f1_sd": 0.007173533818711417,
+      "runner_up": "MARBERT"
+    },
+    {
+      "task": "hostility",
+      "best_single_task_encoder": "CAMeLBERT_DA",
+      "macro_f1_mean": 0.4392037214666507,
+      "macro_f1_sd": 0.008050123009821697,
+      "runner_up": "AraBERT_Twitter"
+    },
+    {
+      "task": "target_attribute",
+      "best_single_task_encoder": "AraBERT_Twitter",
+      "macro_f1_mean": 0.5563147941796517,
+      "macro_f1_sd": 0.022837830979318383,
+      "runner_up": "CAMeLBERT_DA"
+    },
+    {
+      "task": "target_group",
+      "best_single_task_encoder": "AraBERT_Twitter",
+      "macro_f1_mean": 0.44617132235835144,
+      "macro_f1_sd": 0.055954371222882056,
+      "runner_up": "CAMeLBERT_DA"
+    },
+    {
+      "task": "annotator_sentiment",
+      "best_single_task_encoder": "AraBERT_Twitter",
+      "macro_f1_mean": 0.29126436609320683,
+      "macro_f1_sd": 0.004102045506922026,
+      "runner_up": "MARBERT"
+    }
+  ],
+  "single_vs_multitask": [
+    {
+      "task": "directness",
+      "single_task_mean": 0.6712499295218387,
+      "single_task_sd": 0.007173533818711417,
+      "multi_task_mean": 0.6315671242869718,
+      "multi_task_sd": 0.03247104191345195,
+      "multi_minus_single": -0.03968280523486689,
+      "multi_better_seed_count": 1,
+      "paired_seed_differences": "[0.004401317067847188, -0.07240806610578143, -0.05104166666666665]"
+    },
+    {
+      "task": "hostility",
+      "single_task_mean": 0.42208461398348596,
+      "single_task_sd": 0.011212361370579385,
+      "multi_task_mean": 0.39454009656337935,
+      "multi_task_sd": 0.02310386947951217,
+      "multi_minus_single": -0.027544517420106607,
+      "multi_better_seed_count": 0,
+      "paired_seed_differences": "[-0.01946779742157373, -0.056129487000586564, -0.007036267838159471]"
+    },
+    {
+      "task": "target_attribute",
+      "single_task_mean": 0.5162802616978278,
+      "single_task_sd": 0.01556663729889338,
+      "multi_task_mean": 0.5071265338314542,
+      "multi_task_sd": 0.02071020292593987,
+      "multi_minus_single": -0.009153727866373584,
+      "multi_better_seed_count": 2,
+      "paired_seed_differences": "[-0.04963432313168875, 0.018070036421508173, 0.004103103111060213]"
+    },
+    {
+      "task": "target_group",
+      "single_task_mean": 0.3475069014389387,
+      "single_task_sd": 0.021247913163926158,
+      "multi_task_mean": 0.2889165238029272,
+      "multi_task_sd": 0.014485448600138092,
+      "multi_minus_single": -0.05859037763601149,
+      "multi_better_seed_count": 0,
+      "paired_seed_differences": "[-0.05445367129931861, -0.05364348447699652, -0.06767397713171941]"
+    },
+    {
+      "task": "annotator_sentiment",
+      "single_task_mean": 0.27720443417878166,
+      "single_task_sd": 0.021445410638176107,
+      "multi_task_mean": 0.28373392502022493,
+      "multi_task_sd": 0.00942672318378466,
+      "multi_minus_single": 0.006529490841443275,
+      "multi_better_seed_count": 1,
+      "paired_seed_differences": "[0.03566528715788653, -0.004259060378920487, -0.011817754254636326]"
+    }
+  ],
+  "paper_comparison": [
+    {
+      "task": "directness",
+      "published_paper_MTSL_macro_f1": 0.76,
+      "reconstructed_BiLSTM_MTSL_macro_f1": 0.6422611597830621,
+      "modern_multitask_MARBERTv2_mean_macro_f1": 0.6315671242869718,
+      "comparison_status": "descriptive only: original split and several historical settings are unavailable"
+    },
+    {
+      "task": "hostility",
+      "published_paper_MTSL_macro_f1": 0.33,
+      "reconstructed_BiLSTM_MTSL_macro_f1": 0.3805833674047861,
+      "modern_multitask_MARBERTv2_mean_macro_f1": 0.39454009656337935,
+      "comparison_status": "descriptive only: original split and several historical settings are unavailable"
+    },
+    {
+      "task": "target_attribute",
+      "published_paper_MTSL_macro_f1": 0.41,
+      "reconstructed_BiLSTM_MTSL_macro_f1": 0.39129554604095373,
+      "modern_multitask_MARBERTv2_mean_macro_f1": 0.5071265338314542,
+      "comparison_status": "descriptive only: original split and several historical settings are unavailable"
+    },
+    {
+      "task": "target_group",
+      "published_paper_MTSL_macro_f1": 0.15,
+      "reconstructed_BiLSTM_MTSL_macro_f1": 0.33039568950545617,
+      "modern_multitask_MARBERTv2_mean_macro_f1": 0.2889165238029272,
+      "comparison_status": "descriptive only: original split and several historical settings are unavailable"
+    },
+    {
+      "task": "annotator_sentiment",
+      "published_paper_MTSL_macro_f1": 0.17,
+      "reconstructed_BiLSTM_MTSL_macro_f1": 0.2559344396203597,
+      "modern_multitask_MARBERTv2_mean_macro_f1": 0.28373392502022493,
+      "comparison_status": "descriptive only: original split and several historical settings are unavailable"
+    }
+  ],
+  "headline": [
+    "No encoder wins all five tasks.",
+    "MARBERTv2 is strongest for directness; AraBERT-Twitter is strongest for target attribute, target group and annotator sentiment; CAMeLBERT-DA is strongest for hostility.",
+    "Three-seed multi-task MARBERTv2 improves only annotator sentiment on average and lowers the other four task scores.",
+    "Repeated seeds change the conclusion suggested by seed 42 alone, so reporting one run is unsafe.",
+    "Target-group TF-IDF logistic regression (0.4466) is essentially tied with the best transformer mean (AraBERT-Twitter 0.4462)."
+  ]
+}

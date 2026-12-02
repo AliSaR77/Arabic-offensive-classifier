@@ -1,0 +1,11 @@
+{
+  "source_file": "/content/drive/MyDrive/SDP2_MLMA_Clean/ar_dataset.csv",
+  "source_sha256": "8ece80926bff4296d3843090a2103f14216e066ff3ff2290109ec9aeb7c1cb87",
+  "rows": 3353,
+  "unique_row_uids": 3353,
+  "missing_tweets": 0,
+  "empty_tweets": 0,
+  "normalized_duplicate_groups": 3350,
+  "normal_rows": 915,
+  "offensive_rows": 2438
+}

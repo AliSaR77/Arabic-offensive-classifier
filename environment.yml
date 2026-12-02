@@ -1,0 +1,9 @@
+name: arabic-offensive-sdp2
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

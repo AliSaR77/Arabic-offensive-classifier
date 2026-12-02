@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this repository and the original datasets and models."
+title: "Arabic Offensive Language Detection and Multi-Aspect Analysis"
+type: software
+version: 1.0.0
+date-released: 2026-12-02
+authors:
+  - family-names: Rais
+    given-names: Ali Saleh
+  - family-names: Alhareeri
+    given-names: Yousuf
+  - family-names: Alkaabi
+    given-names: Saif Ahmed
+  - family-names: Alameri
+    given-names: Rashed Bin Azzan
+institution: "Khalifa University"
+keywords:
+  - Arabic NLP
+  - offensive language detection
+  - MARBERTv2
+  - contextual embeddings
+  - multi-task learning
+  - MLMA
+license: MIT

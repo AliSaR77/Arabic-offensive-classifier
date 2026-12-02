@@ -1,0 +1,21 @@
+﻿review_id,word,sentence,gold_label,model_prediction,human_offensiveness_review,off_probability,error_type,provisional_error_reason
+HM-0006,كلب,مات كلب في المدينة فاسترحنا من عوواه خلف الملعون جروا فاق في النبح اباه,NOT,NOT,OFF,0.18835081,False negative,"Offense depends on broader context, target, or figurative meaning"
+HM-0010,كلب,انتي سويتي مثل مره واحد بنقالي مر من جنب كلب نبح عليه قاله اسكت ياحيوان هااه انا حيوان يام كرش يادوبه 😂 😂,OFF,OFF,NOT,0.9987294,False positive,Lexical trigger: potentially offensive word used non-offensively
+HM-0016,خنزير,USER USER خنزير بري,NOT,OFF,NOT,0.88341784,False positive,Lexical trigger: potentially offensive word used non-offensively
+HM-0033,عبد,من الواضح ان هدي عبد المنعم متجوزة (2)وخلفت خروفين واحد اسمه احمد السيد والتانى اسمه جهاد خالد,OFF,OFF,NOT,0.91828513,False positive,Contextual meaning or polysemy not resolved
+HM-0035,عبد,USER ولا يهمك ده اعلام وسخ خصوصا عبد الناصر زيدان اوسخ خلق الله ربنا يحفظك ويحميك ياكابتن كلنا بنحبك كل جمهور الزمالك وراك يامحترم,OFF,OFF,NOT,0.9831147,False positive,Contextual meaning or polysemy not resolved
+HM-0043,خال,USER نعم دور المراة وهي متبرجة وهي تغني و هي خالعة حجابها . دور المراة المسلمة !! لعن الله من يريد الخراب… URL,OFF,OFF,NOT,0.8124736,False positive,Insufficient or truncated context
+HM-0045,خال,حقره بقره خال ابوي حك ظهري,OFF,OFF,NOT,0.9984597,False positive,Contextual meaning or polysemy not resolved
+HM-0047,خال,خال ابوي الكريه بيجي يسلم علينا ويستخف دمه الثقيل وكالعادة ما اعطيه اي تعابير ويتفشل,OFF,OFF,NOT,0.99822825,False positive,Contextual meaning or polysemy not resolved
+HM-0048,خال,ايوة ملاحظ يا خال وهخليني هنا احسن الفيس مليان بهايم وكل واحد بينشر شخاخة فيه انا اللي خلاني اققلب علي,OFF,OFF,NOT,0.99592716,False positive,Contextual meaning or polysemy not resolved
+HM-0055,خيار,سوتيلدو يقولو خيار الهلال الثاني بغض النظر بس والله ياهو وجوفيكو جنب بعض ضحك ياهم اقزام 😭 😭,OFF,OFF,NOT,0.9978351,False positive,Contextual meaning or polysemy not resolved
+HM-0057,خيار,من كتر ان الحلقة مقرفة وكلها قرف الدحيح مكلش خيارة 😂,OFF,OFF,NOT,0.97497725,False positive,Contextual meaning or polysemy not resolved
+HM-0058,خيار,USER في خيار ثالث فسخ النكاح بدلا من الخلع يعني مهر مافيه والا كل همكم تلهطون فلوس 😷 URL,OFF,OFF,NOT,0.9071998,False positive,Contextual meaning or polysemy not resolved
+HM-0059,خيار,اقول مابين الزقيين خيار ههههه احلام زق والجمهور زق وانا زق اللي متابع هنا وجالس اعلق !,OFF,OFF,NOT,0.9637274,False positive,Contextual meaning or polysemy not resolved
+HM-0064,منحرف,الصور العارية واجسام البنات ومقاطع منحرفة ، ستشهد عليها الاصابع يوم القيامة ، كفاكم استهانة قالجنة اغلى,NOT,NOT,OFF,0.13166922,False negative,"Offense depends on broader context, target, or figurative meaning"
+HM-0065,منحرف,USER USER الاخوان جماعة ضالة منحرفة عن منهج اهل السنة والجماعة هذي اولا حتى اغلق عليك باب الوشاية,NOT,OFF,NOT,0.9199399,False positive,Lexical trigger: potentially offensive word used non-offensively
+HM-0068,منحرف,ولو فرضاكان مسلم فهومن طائفة منحرفة,OFF,OFF,NOT,0.88997424,False positive,Lexical trigger: potentially offensive word used non-offensively
+HM-0071,منحرف,منها اخفاء الرموز الحقيقية الملهمة.. وطرح بديلا عنها رموز منحرفة..,OFF,OFF,NOT,0.53834456,False positive,Lexical trigger: potentially offensive word used non-offensively
+HM-0089,وسخ,اخاف من الناس اللي لسانهم حلو معي هلا يا عمري يا حبيبتي وما شابه ذلك احسهم خبيثين وبرضو اللي لسانهم وسخ اكرههم كوني… URL,NOT,OFF,NOT,0.8317052,False positive,Insufficient or truncated context
+HM-0090,وسخ,USER USER ههههههههههههههه اوكي الاغلب لسانهم وسخ واولهم مطيري ب الجهرى قذف كل السعوديات بعد قرار قيادة المراه… URL,OFF,OFF,NOT,0.8660222,False positive,Insufficient or truncated context
+HM-0091,وسخ,مشوار المستشفي دا اكتر مشوار وسخ ف حياة الانسان,OFF,OFF,NOT,0.95787036,False positive,Lexical trigger: potentially offensive word used non-offensively

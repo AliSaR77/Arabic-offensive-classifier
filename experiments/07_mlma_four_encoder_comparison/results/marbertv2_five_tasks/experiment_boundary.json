@@ -1,0 +1,7 @@
+{
+  "mlma_experiment": "Five tasks on 3,353 official Arabic MLMA rows using frozen seed-42 task splits.",
+  "experiment5": "Binary NOT/OFF classification on the separate 71,585-text unified corpus.",
+  "rule": "Do not place Experiment 5 Macro F1 in the five-task MLMA leaderboard because populations and labels differ.",
+  "experiment5_internal_macro_f1": 0.9143,
+  "experiment5_mlma_subset_macro_f1": 0.6931
+}

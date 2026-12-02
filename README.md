@@ -1,62 +1,141 @@
-# SDP2: Arabic Offensive-Language Classification
+# Arabic Offensive Language Detection and Multi-Aspect Analysis
 
-## Overview
+This repository contains the final reproducible research package for Khalifa University Senior Design Project 2, Group 6. The project studies Arabic offensive-language detection through two connected tracks:
 
-This repository contains the research materials for SDP2, a study of offensive-language classification in Arabic. The project addresses the difficulty of detecting offensive content across dialects, linguistic styles, target categories, and contextual forms of expression. It combines controlled fine-tuning experiments, contextual-representation analysis, reproduction of published experiments, and a deployable classification website.
+1. A practical binary OFF/NOT classifier built from a seven-source Arabic corpus, followed by contextual-embedding analysis and a two-branch hidden-meaning proof of concept.
+2. A controlled reconstruction and modern extension of the Arabic MLMA study across five tasks, historical baselines, four Arabic transformers, multi-task learning, and repeated random seeds.
 
-The repository is intended to support transparent academic evaluation and reproducible research. It documents the experimental design, data preparation, model training, evaluation procedures, analysis notebooks, reported results, and application implementation.
+The repository keeps training code, notebooks, frozen evaluation data, row-level results, figures, reports, and the local web application together. Large model weights and restricted raw corpora are deliberately kept outside Git; see [Data and model availability](#data-and-model-availability).
 
-## Research problem
+## Main results
 
-Arabic offensive-language detection is challenging because Arabic social-media text is highly variable. Differences in dialect, spelling, code-switching, implicit meaning, target identity, and context can affect model performance. A model that performs well on one dataset or task may not generalize to another. This project therefore evaluates models using fixed training, validation, and test procedures and separates the experimental components so that each result can be inspected independently.
+| Study | Main result |
+| --- | --- |
+| Unified binary classifier | MARBERTv2 Experiment 5A reached 0.9166 Macro F1 on the internal seven-source test set. |
+| External transfer | Experiment 1 reached 0.7150 Macro F1 on fully unseen MLMA; adding more data did not automatically improve transfer. |
+| Full versus frozen encoder | Full fine-tuning reached 0.9130 Macro F1; the frozen encoder reached 0.7811 on the same rows. |
+| Contextual geometry | Mean silhouette increased from 0.0395 to 0.5626 and mean ARI from 0.0440 to 0.6833 on 2,393 supported tokens. |
+| Two-branch proof of concept | Accuracy increased from 82.5% for the sentence branch to 92.5% for the combined model on 40 untouched constructed examples. |
+| MLMA modern encoders | No encoder won all five tasks; the best encoder depended on the task. |
+| MLMA multi-task learning | Shared MARBERTv2 reduced four of five task means relative to separate single-task training. |
+| Seed validation | Three seeds showed that conclusions based on a single run can be misleading. |
 
-## What has been completed
+These results have different evidence boundaries. Internal, external, reconstructed-paper, and small proof-of-concept results must not be treated as one ranking.
 
-The project includes:
+## Repository map
 
-- preparation and documentation of the Arabic research corpus;
-- an expanded-corpus fine-tuning experiment with training, validation, testing, checkpoint selection, and final evaluation;
-- a five-experiment MLMA fine-tuning and task-analysis notebook;
-- contextual word-embedding analysis of Arabic model representations;
-- reproduction and auditing of relevant paper experiments;
-- result summaries and evaluation documentation;
-- a website for interactive and batch offensive-language classification;
-- reproducibility documentation covering data access, configurations, seeds, and limitations.
+| Path | Purpose |
+| --- | --- |
+| [`data/`](data/) | Dataset catalog, expected schemas, acquisition rules, and excluded-artifact inventory. |
+| [`experiments/01_corpus_and_preprocessing/`](experiments/01_corpus_and_preprocessing/) | Seven-source corpus design, label mapping, duplicate control, and audits. |
+| [`experiments/02_finetuning_corpus_study/`](experiments/02_finetuning_corpus_study/) | Five controlled MARBERTv2 corpus experiments. |
+| [`experiments/03_full_vs_frozen_encoder/`](experiments/03_full_vs_frozen_encoder/) | Controlled encoder-freezing ablation. |
+| [`experiments/04_contextual_embedding_analysis/`](experiments/04_contextual_embedding_analysis/) | Original versus fine-tuned contextual token geometry. |
+| [`experiments/05_two_branch_hidden_meaning/`](experiments/05_two_branch_hidden_meaning/) | Manual review, centroids, context scoring, fusion, and untouched testing. |
+| [`experiments/06_mlma_historical_reconstruction/`](experiments/06_mlma_historical_reconstruction/) | Frozen splits, majority/LR baselines, STSL, and MTSL BiLSTM reconstruction. |
+| [`experiments/07_mlma_four_encoder_comparison/`](experiments/07_mlma_four_encoder_comparison/) | MARBERTv2, MARBERT, AraBERT-Twitter, and CAMeLBERT-DA. |
+| [`experiments/08_mlma_multitask_marbertv2/`](experiments/08_mlma_multitask_marbertv2/) | One shared encoder with five task-specific heads. |
+| [`experiments/09_mlma_multiseed_validation/`](experiments/09_mlma_multiseed_validation/) | Seeds 42, 43, and 44 with server scripts and summaries. |
+| [`experiments/10_final_mlma_analysis/`](experiments/10_final_mlma_analysis/) | Final verified tables, figures, statistics, and paper-context comparisons. |
+| [`application/website/`](application/website/) | Local single-text and batch research interface. |
+| [`docs/`](docs/) | Final report, project notes, decision log, presentation, and animations. |
+| [`scripts/`](scripts/) | Repository validation and result-verification utilities. |
 
-## Repository contents
+## Quick start
 
-### `fine_tuning/`
+### 1. Create an environment
 
-Contains the expanded-corpus training workflow and the five-experiment MLMA notebook, including training, validation, testing, checkpoint selection, and task-level evaluation.
+```bash
+python -m venv .venv
+```
 
-### `contextual_embeddings/`
+Windows:
 
-Contains the contextual-embedding analysis notebook and documentation of its inputs, outputs, analysis procedure, and interpretation limits.
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-### `paper_reproduction/`
+Linux or macOS:
 
-Contains the fine-tuning notebook used for reproduction, the paper-experiment protocol, and label-audit documentation. Differences between the published paper and released data are documented rather than silently corrected.
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-### `website/`
+Python 3.10 or 3.11 is recommended. GPU experiments require a compatible PyTorch and CUDA installation.
 
-Contains the application source code, preprocessing logic, configuration, tests, requirements, and validation documentation for the Arabic offensive-language classifier website. Model weights and secrets are kept outside the repository.
+### 2. Validate the package
 
-### `data/`
+```bash
+python scripts/validate_repository.py
+```
 
-Contains dataset documentation and the clean corpus supplied for private supervisor evaluation. Provenance, access conditions, checksums, expected structure, and restrictions are documented separately from the notebooks.
+This checks required files, notebook structure, oversized artifacts, and common credential patterns.
 
-## Reproducibility
+### 3. Choose an experiment
 
-Each experiment should be run using the documented environment, authorized data version, preprocessing configuration, split manifest, random seed, and model configuration. Results should be reported with the corresponding task definition and evaluation metric. Generated caches, temporary files, and unapproved model artifacts are excluded.
+Open the README inside the relevant experiment folder. Every experiment documents its purpose, inputs, exact entry point, saved outputs, result, and limitations.
 
-## Data and privacy
+### 4. Run the website
 
-This repository is private and includes the clean corpus for supervisor evaluation. The corpus must not be redistributed or made public without confirming the applicable dataset licences and permissions. API keys, credentials, private annotations, and model weights must not be committed.
+After placing the trained Experiment 5 model in the location described by the website README:
 
-## Limitations
+```bash
+pip install -r application/website/requirements.txt
+python application/website/app.py
+```
 
-Results depend on the available data version, label definitions, split construction, model checkpoint, and preprocessing decisions. Embedding separation is representational evidence and should not be treated as proof of causal linguistic understanding.
+## Recommended reproduction order
 
-## Contributions
+For the binary track:
 
-Contributor information will be added after the team confirms responsibilities and GitHub accounts. Until then, `CONTRIBUTORS.md` is intentionally left blank.
+1. Corpus and preprocessing
+2. Five corpus experiments
+3. Full versus frozen encoder
+4. Contextual embeddings
+5. Two-branch hidden-meaning proof of concept
+6. Website
+
+For the MLMA track:
+
+1. Frozen splits and historical reconstruction
+2. Four-encoder comparison
+3. Shared five-head multi-task model
+4. Multi-seed validation
+5. Final consolidated analysis
+
+## Data and model availability
+
+The 71,585-row unified corpus and MARBERTv2 model weights are not stored in ordinary Git history. The corpus combines sources with different licenses and contains social-media text; the model checkpoint is also larger than GitHub's normal per-file limit. The repository instead contains:
+
+- source counts and provenance;
+- required schemas and label mappings;
+- frozen MLMA research splits and row-level results;
+- public acquisition references;
+- model configuration and metadata;
+- checks that explain the expected local paths.
+
+See [`data/README.md`](data/README.md), [`MODEL_CARD.md`](MODEL_CARD.md), and [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+
+## Responsible use
+
+This is a research and decision-support system, not an automatic punishment or surveillance tool. A prediction must not be used as the sole basis for removing content, identifying a person, or reporting an account. Consequential use requires human verification, an appeal mechanism, privacy review, dialect-aware testing, and documented legal authority.
+
+## Project team
+
+- Ali Saleh Rais — Computer Engineering
+- Yousuf Alhareeri — Computer Science
+- Saif Ahmed Alkaabi — Computer Science
+- Rashed Bin Azzan Alameri — Computer Science
+- Supervisor: Dr. Andreas Henschel
+
+Detailed roles are listed in [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+
+## Citation
+
+If this repository is used in academic work, cite the project using [`CITATION.cff`](CITATION.cff) and cite the original datasets and pretrained models separately.
+
+## License
+
+Project-authored code is provided under the MIT License. Datasets, pretrained models, social-media text, and third-party artifacts retain their original licenses and terms.

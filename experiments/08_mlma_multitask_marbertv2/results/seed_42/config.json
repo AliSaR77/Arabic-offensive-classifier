@@ -1,0 +1,16 @@
+{
+  "checkpoint": "UBC-NLP/MARBERTv2",
+  "seed": 42,
+  "pooling": "first token [CLS]",
+  "heads": {
+    "directness": 2,
+    "hostility": 6,
+    "target_attribute": 5,
+    "target_group": 14,
+    "annotator_sentiment": 7
+  },
+  "single_label_loss": "cross_entropy",
+  "multilabel_loss": "binary_cross_entropy_with_logits",
+  "best_mean_validation_macro_f1": 0.4381054684491831,
+  "smoke_test": false
+}

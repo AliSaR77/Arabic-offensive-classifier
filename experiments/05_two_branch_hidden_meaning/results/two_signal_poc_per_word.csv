@@ -1,0 +1,16 @@
+﻿word,model,examples,accuracy
+كلب,Sentence classifier,12,0.8333333333333334
+كلب,Context centroid,12,0.8333333333333334
+كلب,Fusion layer,12,0.8333333333333334
+خنزير,Sentence classifier,12,0.9166666666666666
+خنزير,Context centroid,12,0.75
+خنزير,Fusion layer,12,0.75
+عبد,Sentence classifier,12,0.8333333333333334
+عبد,Context centroid,12,0.9166666666666666
+عبد,Fusion layer,12,0.8333333333333334
+منحرف,Sentence classifier,12,0.6666666666666666
+منحرف,Context centroid,12,0.9166666666666666
+منحرف,Fusion layer,12,0.75
+وسخ,Sentence classifier,12,0.75
+وسخ,Context centroid,12,0.9166666666666666
+وسخ,Fusion layer,12,0.6666666666666666

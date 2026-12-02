@@ -1,0 +1,17 @@
+{
+  "task": "target_attribute",
+  "model": "MARBERTv2",
+  "macro_f1": 0.5328747339616905,
+  "micro_f1": 0.5791044776119403,
+  "test_rows": 335,
+  "best_epoch_checkpoint": "checkpoint-252",
+  "best_validation_macro_f1": 0.49941806363568864,
+  "labels": [
+    "disability",
+    "gender",
+    "origin",
+    "other",
+    "religion"
+  ],
+  "thresholds": null
+}

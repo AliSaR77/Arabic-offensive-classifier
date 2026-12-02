@@ -1,0 +1,16 @@
+{
+  "task": "directness",
+  "model": "MARBERT",
+  "checkpoint": "UBC-NLP/MARBERT",
+  "seed": 42,
+  "macro_f1": 0.6623864704040088,
+  "micro_f1": 0.6632653061224489,
+  "test_rows": 196,
+  "best_epoch_checkpoint": "checkpoint-64",
+  "best_validation_macro_f1": 0.6880360205831904,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null
+}

@@ -1,0 +1,16 @@
+{
+  "task": "directness",
+  "model": "AraBERT_Twitter",
+  "checkpoint": "aubmindlab/bert-base-arabertv02-twitter",
+  "seed": 42,
+  "macro_f1": 0.6326530612244898,
+  "micro_f1": 0.6326530612244898,
+  "test_rows": 196,
+  "best_epoch_checkpoint": "checkpoint-128",
+  "best_validation_macro_f1": 0.7052379048380648,
+  "labels": [
+    "direct",
+    "indirect"
+  ],
+  "thresholds": null
+}

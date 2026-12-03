@@ -1,8 +1,12 @@
 {
-  "workbook": "C:\\Users\\Alise\\Downloads\\SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx",
-  "model": "C:\\Users\\Alise\\.codex\\.chatgpt-projects\\g-p-6abfc0dfbc4081919a6b20d0b9aa89f4\\report_revision\\benchmark_model",
+  "workbook": "authorized_local_data/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx",
+  "model": "authorized_local_artifacts/benchmark_model",
+  "checkpoint_role": "website deployment and CPU benchmark checkpoint",
   "seed": 42,
   "split": "source+binary+offense_type stratified 80/10/10",
   "test_rows": 7159,
-  "device": "cpu"
+  "device": "cpu",
+  "aggregate_errors": 563,
+  "aggregate_accuracy": 0.9214,
+  "note": "This source-wise evaluation is separate from the controlled full-versus-frozen rerun. Its per-source MLMA subset is not the held-out MLMA evaluation population reported for that rerun."
 }

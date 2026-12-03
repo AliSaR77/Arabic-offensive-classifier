@@ -15,7 +15,10 @@ The accompanying reproduction utilities are:
 - `scripts/benchmark_inference.py`
 - `scripts/per_source_internal_evaluation.py`
 
-The per-source rerun uses the saved deployment checkpoint and the seed-42
-80/10/10 split. Its aggregate Macro F1 is 0.9130, so it is reported separately
-from the original Experiment 5A Macro F1 of 0.9166. The two values come from
-different saved checkpoints and must not be merged.
+The per-source rerun uses the saved website deployment/benchmark checkpoint and
+the seed-42 source-stratified 80/10/10 split. Across 7,159 rows it made 563
+errors (92.14% accuracy). This is a separate checkpoint and evaluation from the
+controlled full-versus-frozen rerun (Macro F1 0.9130). Its 334-row MLMA subset
+is also different from the held-out MLMA population used in that controlled
+rerun, so the two MLMA Macro F1 values must not be treated as duplicates or
+expected to match.

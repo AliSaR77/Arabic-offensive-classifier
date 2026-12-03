@@ -1,0 +1,8 @@
+{
+  "workbook": "C:\\Users\\Alise\\Downloads\\SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx",
+  "model": "C:\\Users\\Alise\\.codex\\.chatgpt-projects\\g-p-6abfc0dfbc4081919a6b20d0b9aa89f4\\report_revision\\benchmark_model",
+  "seed": 42,
+  "split": "source+binary+offense_type stratified 80/10/10",
+  "test_rows": 7159,
+  "device": "cpu"
+}

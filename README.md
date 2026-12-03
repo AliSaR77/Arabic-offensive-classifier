@@ -41,6 +41,11 @@ These results have different evidence boundaries. Internal, external, reconstruc
 | [`docs/`](docs/) | Final report, project notes, decision log, presentation, and animations. |
 | [`scripts/`](scripts/) | Repository validation and result-verification utilities. |
 
+The authoritative submission package is in
+[`docs/final_report/`](docs/final_report/). It includes the editable report, a
+main-body PDF, a combined submission PDF with the original SDP1 specification
+and interim SDP2 report, plus compact benchmarking and per-source evidence.
+
 ## Quick start
 
 ### 1. Create an environment

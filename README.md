@@ -42,9 +42,10 @@ These results have different evidence boundaries. Internal, external, reconstruc
 | [`scripts/`](scripts/) | Repository validation and result-verification utilities. |
 
 The authoritative submission package is in
-[`docs/final_report/`](docs/final_report/). It includes the editable report, a
-main-body PDF, a combined submission PDF with the original SDP1 specification
-and interim SDP2 report, plus compact benchmarking and per-source evidence.
+[`docs/final_report/`](docs/final_report/). `COSC06-SDPII Final Report.pdf` is
+the primary 44-page report. The editable Word file is stored beside it, and the
+separately named `with Annexes` PDF is an optional combined copy containing the
+original SDP1 specification and interim SDP2 report.
 
 ## Quick start
 

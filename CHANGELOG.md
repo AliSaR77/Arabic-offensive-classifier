@@ -1,5 +1,20 @@
 # Changelog
 
+## Final typography and pagination audit — 2026-12-04
+
+- Removed the internal feedback/rubric traceability table from the submitted
+  report.
+- Standardized all visible report text to Times New Roman with consistent body,
+  heading, caption, equation, contents-list, and table sizes.
+- Rebuilt the contents, list of figures, and list of tables from the actual
+  rendered headings and captions; corrected the verification/validation titles.
+- Prevented table rows from splitting, repeated table headers, and moved the
+  validation scenarios to a clean page.
+- Removed the accidental nearly empty contents page and consolidated the
+  abbreviations and acknowledgements without leaving a blank page.
+- Completed a 44-page rendered inspection with 19 sequential figures, 32
+  sequential tables, no blank pages, and no remaining Table 33.
+
 ## Final rubric-complete report package — 2026-12-03
 
 - Replaced the final report with the fully audited 48-page revision and added a

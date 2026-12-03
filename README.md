@@ -43,9 +43,10 @@ These results have different evidence boundaries. Internal, external, reconstruc
 
 The authoritative submission package is in
 [`docs/final_report/`](docs/final_report/). `COSC06-SDPII Final Report.pdf` is
-the primary 44-page report. The editable Word file is stored beside it, and the
-separately named `with Annexes` PDF is an optional combined copy containing the
-original SDP1 specification and interim SDP2 report.
+the primary 46-page report. The editable Word file is stored beside it. The
+separately named `with Annexes` PDF is a 123-page combined copy containing the
+main report, the complete original SDP1 specification, and the complete interim
+SDP2 progress report.
 
 ## Quick start
 
@@ -85,7 +86,8 @@ Open the README inside the relevant experiment folder. Every experiment document
 
 ### 4. Run the website
 
-After placing the trained Experiment 5 model in the location described by the website README:
+After placing the trained Experiment 5 model in the exact location described by
+the [website README](application/website/README.md):
 
 ```bash
 pip install -r application/website/requirements.txt

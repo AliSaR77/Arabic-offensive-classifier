@@ -20,15 +20,72 @@ This directory contains the application used to demonstrate the Arabic offensive
 - `VALIDATION.md` — validation evidence and known limitations.
 - `diagnostics/diagnose_dog_shortcut.py` — a model sanity check for spurious dog-related lexical shortcuts.
 
-## Setup and execution
+## Required private model bundle
 
-Create a virtual environment, install `requirements.txt`, and configure the authorized local model directory using environment variables. From this directory, run:
+The 621.22 MiB Experiment 5 weight file is intentionally excluded from GitHub.
+Obtain the authorized `MARBERTv2_Experiment5_Final` bundle from the team’s
+approved private storage. The expected default folder is:
 
-```bash
-python app.py
+```text
+application/website/models/marbertv2_experiment5/
 ```
 
-Model weights are intentionally kept outside the repository.
+It must contain:
+
+```text
+config.json
+model.safetensors
+model_metadata.json
+tokenizer_config.json
+tokenizer.json
+training_args.bin
+```
+
+The verified SHA-256 checksum of `model.safetensors` is:
+
+```text
+E39E6368957AA3F7471110192AAFC667C1BC2AA9F6F6934E419C1ED37909DC24
+```
+
+On Windows, verify the downloaded file before the demonstration:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\models\marbertv2_experiment5\model.safetensors
+```
+
+If the model is stored elsewhere, set `MODEL_DIR` to its absolute directory.
+The remaining configuration variables and safe defaults are documented in
+`.env.example`. Never commit the private weights or restricted corpus files.
+
+## Setup, validation, and execution
+
+From the repository root, create an environment and install the pinned website
+requirements:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r application/website/requirements.txt
+```
+
+Validate the repository and website before a demonstration:
+
+```powershell
+python scripts/validate_repository.py
+python -m pytest -q application/website/tests
+```
+
+The expected validated result is `34 passed, 2 skipped`. The two skipped tests
+require private integration artifacts and are intentionally opt-in. Then launch
+the website from the repository root:
+
+```bash
+python application/website/app.py
+```
+
+The terminal prints the local address, normally `http://127.0.0.1:7860`. A
+successful startup must show that the model bundle and two-branch artifacts are
+ready before the live demonstration begins.
 
 ## Separate research modes
 

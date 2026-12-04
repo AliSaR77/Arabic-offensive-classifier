@@ -23,7 +23,10 @@ def main():
 
     required = [
         "README.md", "LICENSE", "CITATION.cff", "CONTRIBUTORS.md",
-        "MODEL_CARD.md", "REPRODUCIBILITY.md", "ETHICS_AND_RESPONSIBLE_USE.md",
+        "project_information/README.md",
+        "project_information/MODEL_CARD.md",
+        "project_information/REPRODUCIBILITY.md",
+        "project_information/ETHICS_AND_RESPONSIBLE_USE.md",
         "data/manifests/dataset_catalog.csv", "application/website/README.md",
     ]
     for relative in required:

@@ -1,5 +1,12 @@
 # Changelog
 
+## Repository information cleanup — 2026-12-04
+
+- Moved supporting model, reproducibility, validation, ethics, security, release, and integrity documents from the repository root into `project_information/`.
+- Added a plain-language index for those documents.
+- Updated root and experiment links plus repository validation requirements.
+- Kept the main README, contributor record, citation metadata, license, environment files, and installation requirements at the root.
+
 ## Final typography and pagination audit — 2026-12-04
 
 - Removed the internal feedback/rubric traceability table from the submitted

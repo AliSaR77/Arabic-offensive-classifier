@@ -39,6 +39,7 @@ These results have different evidence boundaries. Internal, external, reconstruc
 | [`experiments/10_final_mlma_analysis/`](experiments/10_final_mlma_analysis/) | Final verified tables, figures, statistics, and paper-context comparisons. |
 | [`application/website/`](application/website/) | Local single-text, batch, two-branch hidden-meaning, word-tracing, and evidence interface. |
 | [`docs/`](docs/) | Final report, project notes, decision log, presentation, and animations. |
+| [`project_information/`](project_information/) | Model card, reproducibility, validation, ethics, security, release inventory, and project history. |
 | [`scripts/`](scripts/) | Repository validation and result-verification utilities. |
 
 The authoritative submission package is in
@@ -124,11 +125,16 @@ The 71,585-row unified corpus and MARBERTv2 model weights are not stored in ordi
 - model configuration and metadata;
 - checks that explain the expected local paths.
 
-See [`data/README.md`](data/README.md), [`MODEL_CARD.md`](MODEL_CARD.md), and [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+See [`data/README.md`](data/README.md), the
+[`model card`](project_information/MODEL_CARD.md), and the
+[`reproducibility guide`](project_information/REPRODUCIBILITY.md).
 
 ## Responsible use
 
 This is a research and decision-support system, not an automatic punishment or surveillance tool. A prediction must not be used as the sole basis for removing content, identifying a person, or reporting an account. Consequential use requires human verification, an appeal mechanism, privacy review, dialect-aware testing, and documented legal authority.
+
+The complete safeguards are documented in
+[`Ethics and Responsible Use`](project_information/ETHICS_AND_RESPONSIBLE_USE.md).
 
 ## Project team
 

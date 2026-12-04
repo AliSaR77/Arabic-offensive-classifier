@@ -46,4 +46,4 @@ Experiment 5B is not fully external because other MLMA rows were used during uni
 
 ## Large output
 
-The final Experiment 5 checkpoint is not committed because `model.safetensors` exceeds the normal GitHub file limit. Its configuration and measured behavior are preserved in Experiments 3–5 and `MODEL_CARD.md`.
+The final Experiment 5 checkpoint is not committed because `model.safetensors` exceeds the normal GitHub file limit. Its configuration and measured behavior are preserved in Experiments 3–5 and the repository [`MODEL_CARD.md`](../../project_information/MODEL_CARD.md).

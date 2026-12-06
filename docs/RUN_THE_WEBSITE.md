@@ -48,7 +48,7 @@ The bundle folder must contain `config.json`, `model.safetensors`,
 .venv\Scripts\python.exe application/website/app.py
 ```
 
-Expected: `34 passed, 2 skipped` (the two skipped tests need private files).
+Expected: `36 passed, 2 skipped` (the two skipped tests need private files).
 Open the address printed in the terminal, normally `http://127.0.0.1:7860`.
 The first request after start-up is slow (about 10 s) while the model warms up;
 later single sentences take roughly 60 ms on a CPU.

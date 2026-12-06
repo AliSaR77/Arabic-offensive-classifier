@@ -33,8 +33,10 @@ Change only the data paths. The notebook contains the preprocessing, split, fine
 | Experiment 2 | Full external MLMA | 74.27% | 69.83% | 58.26% | 81.40% |
 | Experiment 3 | Full external MLMA | 73.91% | 69.99% | 59.15% | 80.83% |
 | Experiment 4 | Full external MLMA | 73.61% | 69.08% | 57.24% | 80.92% |
-| Experiment 5A | Unified internal test | 91.78% | 91.66% | 90.72% | 92.61% |
+| Experiment 5A | Unified internal test | 91.74% | 91.66% | 90.84% | 92.49% |
 | Experiment 5B | Held-out MLMA subset | 76.95% | 68.76% | 52.76% | 84.75% |
+
+The same values are saved in `results/corpus_experiment_results.csv`. The separately saved deployment checkpoint scored Macro F1 0.9205 and accuracy 0.9214 on the same 7,159 internal test rows (`docs/final_report/evidence/per_source_internal_test_results.csv`); it is a different run from Experiment 5A and the two are not averaged.
 
 ## Main finding
 

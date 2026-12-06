@@ -1,0 +1,12 @@
+{
+  "C": 5,
+  "val_macro_f1": 0.8911,
+  "test_rows": 7159,
+  "accuracy": 0.8951,
+  "macro_f1": 0.8948,
+  "not_f1": 0.8887,
+  "off_f1": 0.9008,
+  "mlma_rows": 334,
+  "mlma_macro_f1": 0.6578,
+  "mlma_acc": 0.7305
+}

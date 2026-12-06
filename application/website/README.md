@@ -72,7 +72,7 @@ Validate the repository and website before a demonstration:
 
 ```powershell
 python scripts/validate_repository.py
-python -m pytest -q application/website/tests
+python -m pytest -q application/website/tests --basetemp .pytest-tmp
 ```
 
 The expected validated result is `34 passed, 2 skipped`. The two skipped tests

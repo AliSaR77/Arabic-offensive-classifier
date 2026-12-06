@@ -1,0 +1,7 @@
+experiment,evaluation,corpus_rows_in_experiment,evaluation_rows,accuracy,macro_f1,not_f1,off_f1,fnr_gap_pp
+Experiment 1,Original corpus; full external MLMA,20820,3346,0.7534,0.715,0.6103,0.8197,9.84
+Experiment 2,Expanded corpus with AraTox; full external MLMA,68239,3346,0.7427,0.6983,0.5826,0.814,9.29
+Experiment 3,Expanded corpus without AraTox; full external MLMA,35324,3346,0.7391,0.6999,0.5915,0.8083,10.39
+Experiment 4,Source-balanced expanded corpus; full external MLMA,68239,3346,0.7361,0.6908,0.5724,0.8092,7.77
+Experiment 5A,Unified seven-source corpus; complete internal test,71585,7159,0.9174,0.9166,0.9084,0.9249,N/A
+Experiment 5B,Unified corpus; held-out MLMA subset,71585,334,0.7695,0.6876,0.5276,0.8475,-1.71

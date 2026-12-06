@@ -31,7 +31,7 @@ This application uses a fine-tuned MARBERTv2 model to classify Arabic text as **
 The active model was fine-tuned on a unified seven-dataset corpus containing **71,585 unique examples**. The data were split reproducibly into 80% training, 10% validation, and 10% held-out testing using random seed 42. The best checkpoint was selected using validation Macro F1.
 
 ### Reported evaluation
-These are recorded notebook results, not measurements performed by this interface. On the complete 7,159-example held-out test set, accuracy was **91.52%** and Macro F1 was **91.43%** (NOT F1: 90.53%; OFF F1: 92.33%). On the 334-example held-out MLMA subset, accuracy was **77.54%** and Macro F1 was **69.31%** (NOT F1: 53.42%; OFF F1: 85.21%).
+These are recorded notebook results, not measurements performed by this interface. On the complete 7,159-example held-out test set, accuracy was **92.14%** and Macro F1 was **92.05%** (NOT F1: 91.22%; OFF F1: 92.88%). On the 334-example held-out MLMA subset, accuracy was **84.43%** and Macro F1 was **78.45%** (NOT F1: 67.09%; OFF F1: 89.80%).
 
 The held-out MLMA subset is not a fully independent external evaluation because other MLMA rows were included in Experiment 5 training and validation. Experiment 1 remains the leakage-safe external-generalization baseline.
 """,

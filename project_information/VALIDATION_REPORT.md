@@ -1,6 +1,6 @@
 # Validation Report
 
-Validation date: 2026-12-02
+Validation date: 2026-12-06
 
 ## Completed checks
 
@@ -14,18 +14,19 @@ Validation date: 2026-12-02
 | No personal Windows user paths detected in published text files | Pass |
 | No common API-key, token, or private-key patterns detected | Pass |
 | Python scripts compile without syntax errors | Pass |
+| Website regression suite | Pass: 34 passed, 2 intentionally skipped |
+| Gradio HTTP startup smoke test | Pass |
+| CPU latency, throughput, memory, and model-size benchmark retained | Pass |
 | Final package size after model-weight exclusion | Approximately 78 MB |
 
-The website includes a pytest suite under `application/website/tests/`.
-Running it requires the dependencies in `application/website/requirements.txt`.
 The real-model integration tests are intentionally opt-in because model weights
-are not distributed in Git.
+are not distributed in Git. The ordinary suite still tests application startup,
+single and batch callbacks, preprocessing, input validation, formula-safe
+exports, context/fusion behavior, word-trace evidence, and explicit Branch 1
+fallback.
 
 ## Re-run
 
 ```bash
-python scripts/validate_repository.py
-python -m compileall -q scripts application/website experiments
-pip install -r application/website/requirements.txt
-pytest -q application/website/tests
+python scripts/verify_final_system.py
 ```

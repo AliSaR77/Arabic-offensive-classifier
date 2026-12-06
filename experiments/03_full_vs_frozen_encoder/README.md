@@ -26,7 +26,7 @@ The only controlled change is whether the MARBERTv2 encoder parameters are train
 
 | Variant | Accuracy | Macro F1 | Interpretation |
 | --- | ---: | ---: | --- |
-| Full fine-tuning | 91.43% | 91.30% | Encoder and classification head updated |
+| Full fine-tuning | 91.40% | 91.30% | Encoder and classification head updated |
 | Frozen encoder | 78.24% | 78.11% | Classification head updated only |
 
 Macro F1 improved by 0.1319, or 13.19 percentage points, when the encoder was trainable.

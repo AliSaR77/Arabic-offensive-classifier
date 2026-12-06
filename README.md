@@ -15,7 +15,7 @@ The repository keeps training code, notebooks, frozen evaluation data, row-level
 | External transfer | Experiment 1 reached 0.7150 Macro F1 on fully unseen MLMA; adding more data did not automatically improve transfer. |
 | Full versus frozen encoder | Full fine-tuning reached 0.9130 Macro F1; the frozen encoder reached 0.7811 on the same rows. |
 | Contextual geometry | Mean silhouette increased from 0.0395 to 0.5626 and mean ARI from 0.0440 to 0.6833 on 2,393 supported tokens. |
-| Two-branch proof of concept | Accuracy increased from 82.5% for the sentence branch to 92.5% for the combined model on 40 untouched constructed examples. |
+| Two-branch proof of concept | Accuracy increased from 82.5% for the sentence branch to 92.5% for the combined model on 40 newly written challenge examples. The set later informed design retention, so this is feasibility evidence, not an independent final claim. |
 | MLMA modern encoders | No encoder won all five tasks; the best encoder depended on the task. |
 | MLMA multi-task learning | Shared MARBERTv2 reduced four of five task means relative to separate single-task training. |
 | Seed validation | Three seeds showed that conclusions based on a single run can be misleading. |
@@ -44,10 +44,14 @@ These results have different evidence boundaries. Internal, external, reconstruc
 
 The authoritative submission package is in
 [`docs/final_report/`](docs/final_report/). `COSC06-SDPII Final Report.pdf` is
-the primary 46-page report. The editable Word file is stored beside it. The
-separately named `with Annexes` PDF is a 123-page combined copy containing the
-main report, the complete original SDP1 specification, and the complete interim
-SDP2 progress report.
+the submitted 78-page report, and its editable Word source is stored beside it.
+The submitted PDF SHA-256 is
+`01DEB5D1704A2ADB1E6177D894E4715108B08DADC9FE98E16C1E59C4598FBA3A`.
+
+The final-system rubric is mapped directly to reproducible evidence in
+[`FINAL_SYSTEM_RUBRIC_EVIDENCE.md`](project_information/FINAL_SYSTEM_RUBRIC_EVIDENCE.md).
+For the live demonstration, follow the
+[`DEMO_CHECKLIST.md`](project_information/DEMO_CHECKLIST.md).
 
 ## Quick start
 
@@ -76,10 +80,12 @@ Python 3.10 or 3.11 is recommended. GPU experiments require a compatible PyTorch
 ### 2. Validate the package
 
 ```bash
-python scripts/validate_repository.py
+python scripts/verify_final_system.py
 ```
 
-This checks required files, notebook structure, oversized artifacts, and common credential patterns.
+This single command checks repository structure and safety, compiles the Python
+sources, and runs the website regression suite. The expected result is 34
+passed tests and 2 intentionally skipped private-model integration tests.
 
 ### 3. Choose an experiment
 

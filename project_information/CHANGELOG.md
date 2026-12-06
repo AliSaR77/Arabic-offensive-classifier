@@ -1,5 +1,18 @@
 # Changelog
 
+## Final-system rubric release — 2026-12-06
+
+- Replaced the repository report with the exact 78-page submitted PDF and its
+  matching editable Word source.
+- Added a direct final-system rubric-to-evidence map and a live-demo checklist.
+- Added one-command final-system verification covering repository safety,
+  Python compilation, and website regression tests.
+- Expanded GitHub Actions from a structure-only check to the complete public
+  regression suite: 34 passed tests and 2 private-artifact integration skips.
+- Recorded measured CPU latency, throughput, model size, and peak memory beside
+  the application validation evidence.
+- Removed the obsolete combined-annex PDF from the active release.
+
 ## Repository information cleanup — 2026-12-04
 
 - Moved supporting model, reproducibility, validation, ethics, security, release, and integrity documents from the repository root into `project_information/`.

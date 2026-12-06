@@ -5,6 +5,11 @@ contains 10 documented experiment folders, the research application, final
 report, presentation material, figures, result tables, frozen MLMA splits,
 row-level predictions, and repository validation tools.
 
+The authoritative submitted report is the 78-page
+`docs/final_report/COSC06-SDPII Final Report.pdf`. The repository also includes
+a final-system rubric evidence map and a live-demo checklist so that build
+quality and performance claims can be verified directly.
+
 ## Included
 
 - 10 experiment READMEs and their available notebooks, scripts, figures, and
@@ -15,10 +20,11 @@ row-level predictions, and repository validation tools.
   40-sentence proof-of-concept test set.
 - Website source, configuration example, compact two-branch centroids and
   fusion parameters, word-tracing research data, evaluation outputs, and tests.
-- Final report in DOCX and PDF; presentation in PPTX and PDF; two MP4
+- Submitted final report in DOCX and PDF; presentation in PPTX and PDF; two MP4
   architecture animations.
 - A continuous-integration check for structure, notebook validity, oversized
-  files, personal paths, and common credential patterns.
+  files, personal paths, common credential patterns, Python compilation, and
+  the 34-test website regression suite.
 
 ## Intentionally excluded
 

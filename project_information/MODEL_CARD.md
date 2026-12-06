@@ -44,6 +44,8 @@ The complete corpus is not committed because the sources have different redistri
 - Controlled full-fine-tuning Macro F1: 0.9130.
 - Frozen-encoder Macro F1 on the same rows: 0.7811.
 - Experiment 1 fully external MLMA Macro F1: 0.7150.
+- Deployed website checkpoint (separate run) on the same 7,159 internal test rows: accuracy 0.9214, Macro F1 0.9205.
+- Experiment 5A, the deployed checkpoint, and the controlled rerun are three distinct runs and must not be averaged.
 
 The internal and external scores measure different data populations and must not be compared as though they were one leaderboard.
 

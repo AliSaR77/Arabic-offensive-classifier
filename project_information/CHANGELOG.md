@@ -1,10 +1,10 @@
 # Changelog
 
-## Final-system rubric release — 2026-12-06
+## Final-system release — 2026-12-06
 
 - Replaced the repository report with the exact 78-page submitted PDF and its
   matching editable Word source.
-- Added a direct final-system rubric-to-evidence map and a live-demo checklist.
+- Added automated final-system verification and release-integrity checks.
 - Added one-command final-system verification covering repository safety,
   Python compilation, and website regression tests.
 - Expanded GitHub Actions from a structure-only check to the complete public

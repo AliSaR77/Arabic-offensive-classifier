@@ -48,11 +48,6 @@ the submitted 78-page report, and its editable Word source is stored beside it.
 The submitted PDF SHA-256 is
 `01DEB5D1704A2ADB1E6177D894E4715108B08DADC9FE98E16C1E59C4598FBA3A`.
 
-The final-system rubric is mapped directly to reproducible evidence in
-[`FINAL_SYSTEM_RUBRIC_EVIDENCE.md`](project_information/FINAL_SYSTEM_RUBRIC_EVIDENCE.md).
-For the live demonstration, follow the
-[`DEMO_CHECKLIST.md`](project_information/DEMO_CHECKLIST.md).
-
 ## Quick start
 
 ### 1. Create an environment

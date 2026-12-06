@@ -7,7 +7,7 @@ row-level predictions, and repository validation tools.
 
 The authoritative submitted report is the 78-page
 `docs/final_report/COSC06-SDPII Final Report.pdf`. The repository also includes
-a final-system rubric evidence map and a live-demo checklist so that build
+automated final-system verification so that build
 quality and performance claims can be verified directly.
 
 ## Included

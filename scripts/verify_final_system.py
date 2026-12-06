@@ -1,4 +1,4 @@
-"""Run the public checks that support the final-system rubric evidence."""
+"""Run the public checks for the final system release."""
 
 from __future__ import annotations
 

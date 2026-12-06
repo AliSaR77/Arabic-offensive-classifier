@@ -22,6 +22,8 @@ This directory contains the application used to demonstrate the Arabic offensive
 
 ## Required private model bundle
 
+Quick run guide: [`docs/RUN_THE_WEBSITE.md`](../../docs/RUN_THE_WEBSITE.md). A bundle can be copied in and checksum-verified with `python scripts/download_model.py --from-dir <folder>`.
+
 The 621.22 MiB Experiment 5 weight file is intentionally excluded from GitHub.
 Obtain the authorized `MARBERTv2_Experiment5_Final` bundle from the team’s
 approved private storage. The expected default folder is:

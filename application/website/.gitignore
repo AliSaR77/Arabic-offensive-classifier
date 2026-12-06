@@ -7,5 +7,4 @@ __pycache__/
 .pytest_cache/
 outputs/*
 !outputs/.gitkeep
-training_preprocessing.py
 integration/notebook_reference.json

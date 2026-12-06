@@ -88,6 +88,8 @@ Open the README inside the relevant experiment folder. Every experiment document
 
 ### 4. Run the website
 
+Step-by-step instructions, including the model download check and troubleshooting, are in [`docs/RUN_THE_WEBSITE.md`](docs/RUN_THE_WEBSITE.md); the release record is [`RELEASE.md`](RELEASE.md).
+
 After placing the trained Experiment 5 model in the exact location described by
 the [website README](application/website/README.md):
 

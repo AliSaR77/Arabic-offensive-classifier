@@ -40,6 +40,14 @@ def test_load_only_once(tmp_path):
     service.load();service._attempted=True
     assert not service.load()
 
+def test_repeated_inference_is_stable(fake_service):
+    expected = fake_service.predict("مرحبا")
+    for _ in range(250):
+        result = fake_service.predict("مرحبا")
+        assert result["prediction"] == expected["prediction"]
+        assert result["off_probability"] == pytest.approx(expected["off_probability"])
+        assert result["not_probability"] == pytest.approx(expected["not_probability"])
+
 def test_verified_bundle_loads_offline_once(tmp_path,monkeypatch):
     import json,sys
     from preprocessing import get_preprocessor
@@ -48,7 +56,9 @@ def test_verified_bundle_loads_offline_once(tmp_path,monkeypatch):
     (tmp_path/'tokenizer_config.json').write_text('{}')
     (tmp_path/'tokenizer.json').write_text('{}')
     (tmp_path/'model.safetensors').write_bytes(b'test only')
-    (tmp_path/'model_metadata.json').write_text(json.dumps({'id2label':labels,'max_length':128,'model_version':'test','preprocessing_version':'v1'}))
+    # Match the original Experiment 5 export format. The loader accepts this
+    # without requiring users to edit the authentic private bundle.
+    (tmp_path/'model_metadata.json').write_text(json.dumps({'labels':labels,'max_length':128,'model_name':'test'}))
     calls=[]
     class Model:
         config=SimpleNamespace(to_dict=lambda:{'id2label':labels})
@@ -64,6 +74,7 @@ def test_verified_bundle_loads_offline_once(tmp_path,monkeypatch):
     service=OffensiveLanguageClassifier(Settings(model_dir=tmp_path,preprocessing_module='verified_test_preprocessing',preprocessing_verified=True))
     assert service.load()
     assert service.load()
+    assert service.model_info()['model_version']=='test'
     assert len([c for c in calls if c[0]=='model'])==1
     for name,kwargs in calls:
         if name in {'model','tokenizer'}:

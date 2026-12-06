@@ -2,13 +2,17 @@
 
 ## Final-system release — 2026-12-06
 
+- Verified the authentic private checkpoint against saved Experiment 5 outputs
+  and added a repeatable private-model preflight.
+- Added 1,000-row sustained-operation and repeated-inference regression tests.
+- Added local diagnostic logging while retaining safe user-facing errors.
 - Replaced the repository report with the exact 78-page submitted PDF and its
   matching editable Word source.
 - Added automated final-system verification and release-integrity checks.
 - Added one-command final-system verification covering repository safety,
   Python compilation, and website regression tests.
 - Expanded GitHub Actions from a structure-only check to the complete public
-  regression suite: 34 passed tests and 2 private-artifact integration skips.
+  regression suite: 36 passed tests and 2 private-artifact integration skips.
 - Recorded measured CPU latency, throughput, model size, and peak memory beside
   the application validation evidence.
 - Removed the obsolete combined-annex PDF from the active release.

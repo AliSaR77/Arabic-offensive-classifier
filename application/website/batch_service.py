@@ -1,7 +1,10 @@
+import logging
 import tempfile
 from pathlib import Path
 import pandas as pd
 from model_service import ModelUnavailable
+
+LOGGER = logging.getLogger(__name__)
 RESULT_COLUMNS = ["model_prediction", "not_probability", "off_probability", "model_confidence", "low_confidence", "processed_text", "model_version", "processing_error"]
 ARABIC_COLUMNS = ["Model prediction", "NOT probability", "OFF probability", "Model confidence", "Low confidence", "Processed text", "Model version", "Processing error"]
 class BatchError(ValueError): pass
@@ -26,7 +29,9 @@ def read_table(path, settings):
                     if len(values)>settings.max_rows: break
                 frame = pd.DataFrame(values, columns=header).fillna("")
             finally: book.close()
-    except Exception as exc: raise BatchError("The file could not be read. Check its structure and encoding.") from None
+    except Exception as exc:
+        LOGGER.warning("Batch input could not be read: %s", exc, exc_info=True)
+        raise BatchError("The file could not be read. Check its structure and encoding.") from None
     if len(frame)>settings.max_rows: raise BatchError("The file exceeds the allowed row limit.")
     if frame.empty: raise BatchError("The file contains no rows.")
     if any(c in frame.columns for c in RESULT_COLUMNS): raise BatchError("The file already contains result columns. Rename them first.")
@@ -45,7 +50,9 @@ def classify_table(frame, column, service, progress=None):
             text = str(value)
             service.validate(text)
             valid.append((i, text))
-        except Exception: records[i]["processing_error"] = "The text is empty, invalid, or exceeds the allowed limit."
+        except Exception as exc:
+            LOGGER.info("Rejected batch row %d: %s", i, exc)
+            records[i]["processing_error"] = "The text is empty, invalid, or exceeds the allowed limit."
     size = service.settings.batch_size
     for offset in range(0, len(valid), size):
         chunk = valid[offset:offset+size]
@@ -53,10 +60,13 @@ def classify_table(frame, column, service, progress=None):
             predictions = service.predict_batch([text for _, text in chunk])
             if len(predictions)!=len(chunk): raise RuntimeError()
         except Exception:
+            LOGGER.exception("Batch inference failed; retrying the chunk row by row")
             predictions=[]
             for _, text in chunk:
                 try: predictions.append(service.predict(text))
-                except Exception: predictions.append(None)
+                except Exception:
+                    LOGGER.exception("Single-row fallback inference failed")
+                    predictions.append(None)
         for (index, _), result in zip(chunk, predictions):
             if result is None: records[index]["processing_error"]="This row could not be analyzed."; continue
             records[index] = dict(zip(RESULT_COLUMNS, [result["prediction"], result["not_probability"], result["off_probability"], result["confidence"], result["low_confidence"], result["processed_text"], result["model_version"], ""]))

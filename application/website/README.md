@@ -77,7 +77,7 @@ python scripts/validate_repository.py
 python -m pytest -q application/website/tests --basetemp .pytest-tmp
 ```
 
-The expected validated result is `34 passed, 2 skipped`. The two skipped tests
+The expected validated result is `36 passed, 2 skipped`. The two skipped tests
 require private integration artifacts and are intentionally opt-in. Then launch
 the website from the repository root:
 
@@ -88,6 +88,13 @@ python application/website/app.py
 The terminal prints the local address, normally `http://127.0.0.1:7860`. A
 successful startup must show that the model bundle and two-branch artifacts are
 ready before the live demonstration begins.
+
+For a complete private-model check, including saved-output parity, a 1,000-row
+sustained batch, context activation, and fallback behavior, run:
+
+```powershell
+python scripts/demo_preflight.py --model-dir "C:\path\to\MARBERTv2_Experiment5_Final" --device cpu
+```
 
 ## Separate research modes
 

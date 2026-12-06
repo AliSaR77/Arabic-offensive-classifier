@@ -1,5 +1,6 @@
 """Local-only binary inference; injectable backend exists for tests only."""
 import json
+import logging
 import math
 import re
 import threading
@@ -7,6 +8,8 @@ import time
 from pathlib import Path
 from config import Settings
 from preprocessing import get_preprocessor
+
+LOGGER = logging.getLogger(__name__)
 class ModelUnavailable(RuntimeError): pass
 class InputError(ValueError): pass
 
@@ -48,12 +51,21 @@ class OffensiveLanguageClassifier:
                 config = json.loads((directory / "config.json").read_text())
                 verify_labels(config)
                 metadata = json.loads((directory / "model_metadata.json").read_text())
-                for key in ("model_version", "preprocessing_version"):
-                    if not isinstance(metadata.get(key), str) or not metadata[key].strip(): raise ValueError(key)
                 if metadata.get("max_length") != 128: raise ValueError("max_length")
+                # The original Experiment 5 export used `model_name` and
+                # `labels`; later website bundles added the equivalent
+                # `model_version` and `id2label` fields. Accept both documented
+                # formats without requiring users to alter the trained bundle.
+                metadata.setdefault("model_version", metadata.get("model_name"))
+                metadata.setdefault("id2label", metadata.get("labels"))
+                if not isinstance(metadata.get("model_version"), str) or not metadata["model_version"].strip():
+                    raise ValueError("model_version")
                 verify_labels(metadata)
                 function, version = get_preprocessor(self.settings.preprocessing_module, self.settings.preprocessing_verified)
-                if version != metadata["preprocessing_version"]: raise ValueError("preprocessing version mismatch")
+                recorded_preprocessing = metadata.get("preprocessing_version")
+                if recorded_preprocessing is not None and version != recorded_preprocessing:
+                    raise ValueError("preprocessing version mismatch")
+                metadata["preprocessing_version"] = version
                 import torch
                 from transformers import AutoTokenizer, AutoModelForSequenceClassification
                 tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True, trust_remote_code=False)
@@ -68,7 +80,9 @@ class OffensiveLanguageClassifier:
                 self.status = "Model ready"
                 self.reason = "Local inference is running" + (" on CPU; responses may take slightly longer." if str(device) == "cpu" else " on GPU.")
             except Exception:
-                # Do not expose paths, third-party exceptions or raw input in logs/UI.
+                # Keep the interface generic, but retain the technical cause in
+                # the local terminal so a failed demonstration can be repaired.
+                LOGGER.exception("Model activation failed")
                 self.ready = False
                 self.reason = "The model could not be activated. Check its files, label mapping, preprocessing version, and dependencies."
             return self.ready

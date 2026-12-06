@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-06T18:24:50.315024+00:00",
+  "model_version": "MARBERTv2 Experiment 5",
+  "device": "cpu",
+  "weights_sha256": "E39E6368957AA3F7471110192AAFC667C1BC2AA9F6F6934E419C1ED37909DC24",
+  "checks": {
+    "verified_bundle": "pass",
+    "load_and_cached_reload": "pass",
+    "saved_prediction_parity": "pass",
+    "maximum_batch_row_count_and_order": "pass",
+    "supported_word_context_activation": "pass",
+    "unsupported_word_branch_1_fallback": "pass"
+  },
+  "measurements": {
+    "model_load_seconds": 25.3152,
+    "parity_max_probability_delta": 1.1102230246251565e-16,
+    "sustained_rows": 1000,
+    "sustained_seconds": 18.3097,
+    "sustained_rows_per_second": 54.6159,
+    "sustained_failures": 0
+  }
+}

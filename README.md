@@ -93,7 +93,7 @@ python scripts/verify_final_system.py
 ```
 
 This single command checks repository structure and safety, compiles the Python
-sources, and runs the website regression suite. The expected result is 34
+sources, and runs the website regression suite. The expected result is 36
 passed tests and 2 intentionally skipped private-model integration tests.
 
 ### 3. Choose an experiment

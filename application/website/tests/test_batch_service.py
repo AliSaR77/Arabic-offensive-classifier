@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from dataclasses import replace
 from batch_service import read_table,classify_table,export_table,BatchError
 
 def test_rows_and_columns_preserved(fake_service):
@@ -35,6 +36,17 @@ def test_export_formula_safe(tmp_path):
     assert frame.text.iloc[0]=="=1+1"
 
 def test_row_limit(tmp_path,fake_service):
-    from dataclasses import replace
     path=tmp_path/"too_many.csv";pd.DataFrame({"text":["x"]*3}).to_csv(path,index=False)
     with pytest.raises(BatchError):read_table(path,replace(fake_service.settings,max_rows=2))
+
+def test_maximum_1000_row_batch_is_complete_and_ordered(fake_service):
+    fake_service.settings = replace(fake_service.settings, max_rows=1000, batch_size=16)
+    frame = pd.DataFrame({
+        "id": list(range(1000)),
+        "text": [f"نص {index}" for index in range(1000)],
+    })
+    result = classify_table(frame, "text", fake_service)
+    assert len(result) == 1000
+    assert result.id.tolist() == list(range(1000))
+    assert result.model_prediction.eq("OFF").all()
+    assert result.processing_error.fillna("").eq("").all()

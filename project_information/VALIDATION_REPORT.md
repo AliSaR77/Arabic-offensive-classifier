@@ -14,7 +14,9 @@ Validation date: 2026-12-06
 | No personal Windows user paths detected in published text files | Pass |
 | No common API-key, token, or private-key patterns detected | Pass |
 | Python scripts compile without syntax errors | Pass |
-| Website regression suite | Pass: 34 passed, 2 intentionally skipped |
+| Website regression suite | Pass: 36 passed, 2 intentionally skipped |
+| Private real-model integration | Pass: 2 passed |
+| Sustained 1,000-row CPU batch | Pass: 0 failures; row order preserved |
 | Gradio HTTP startup smoke test | Pass |
 | CPU latency, throughput, memory, and model-size benchmark retained | Pass |
 | Final package size after model-weight exclusion | Approximately 78 MB |

@@ -5,6 +5,7 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import html
+import logging
 import tempfile
 from pathlib import Path
 import gradio as gr
@@ -14,6 +15,8 @@ from model_service import OffensiveLanguageClassifier, InputError, ModelUnavaila
 from batch_service import read_table, classify_table, export_table
 from research_service import WordTraceService
 from two_branch_service import TwoBranchService, TwoBranchUnavailable
+
+LOGGER = logging.getLogger(__name__)
 
 def choose_text_column(frame):
     """Prefer an obvious text field instead of silently selecting an ID."""
@@ -78,6 +81,7 @@ def analyze_text(text, service, threshold=None):
     except (InputError, ModelUnavailable) as exc:
         return f'<div class="notice" role="alert">{html.escape(str(exc))}</div>', "", "", ""
     except Exception:
+        LOGGER.exception("Single-text analysis failed")
         return '<div class="notice error" role="alert">The text could not be analyzed. Check the model configuration and try again.</div>', "", "", ""
 
 def two_branch_card(result):
@@ -100,6 +104,7 @@ def analyze_two_branch(text, target_word, service):
     except (InputError, ModelUnavailable, TwoBranchUnavailable) as exc:
         return f'<div class="notice" role="alert">{html.escape(str(exc))}</div>', "", ""
     except Exception:
+        LOGGER.exception("Two-branch analysis failed")
         return '<div class="notice error" role="alert">The two-branch analysis could not be completed. Check the local artifacts and model.</div>', "", ""
 
 def create_app(service=None):
@@ -111,9 +116,9 @@ def create_app(service=None):
     two_branch_service = TwoBranchService(settings.two_branch_artifacts, service)
     empty = '<section class="result" aria-live="polite">'+T["empty"]+'</section>'
     with gr.Blocks(title=T["title"], css=(ROOT/"assets/styles.css").read_text(), theme=gr.themes.Soft(), head="<script>"+(ROOT/"assets/arabic.js").read_text()+"</script>", analytics_enabled=False, delete_cache=(300,3600)) as demo:
-        gr.HTML('<header class="hero"><div class="eyebrow">'+T["eyebrow"]+'</div><h1>'+T["title"]+'</h1><p>'+T["subtitle"]+'</p><div class="hero-chips"><span>Local inference</span><span>Binary OFF / NOT</span><span>Arabic text</span></div></header>')
+        gr.HTML('<header class="hero"><div class="eyebrow">'+T["eyebrow"]+'</div><h1>'+T["title"]+'</h1><p>'+T["subtitle"]+'</p><div class="hero-chips"><span>Local inference</span><span>Binary OFF / NOT</span><span>Arabic text</span></div></header>', padding=True)
         status_class = "ready" if service.ready else "unavailable"
-        gr.HTML('<div class="status-card '+status_class+'" role="status"><span class="status-dot"></span><div><strong>'+html.escape(service.status)+'</strong><p>'+html.escape(service.reason)+'</p></div></div>')
+        gr.HTML('<div class="status-card '+status_class+'" role="status"><span class="status-dot"></span><div><strong>'+html.escape(service.status)+'</strong><p>'+html.escape(service.reason)+'</p></div></div>', padding=True)
         # Keep the navigation labels short so every independent tool remains
         # visible on ordinary laptop screens. Each tab still has a full
         # descriptive heading inside it.
@@ -125,7 +130,7 @@ def create_app(service=None):
             with gr.Row():
                 analyze=gr.Button(T["analyze"],variant="primary",interactive=service.ready)
                 clear=gr.Button(T["clear"])
-            card=gr.HTML(empty)
+            card=gr.HTML(empty, padding=True)
             gr.Markdown(T["calibration"])
             with gr.Accordion("Display setting: low-confidence warning",open=False):
                 threshold=gr.Slider(0.5,0.95,value=settings.low_confidence,step=0.01,label="Warn when confidence is below",info="Only changes when the warning is shown; it never changes the OFF/NOT decision.")
@@ -145,7 +150,8 @@ def create_app(service=None):
             branch_status_class = "ready" if two_branch_service.ready else "unavailable"
             gr.HTML(
                 f'<div class="status-card {branch_status_class}"><span class="status-dot"></span>'
-                f'<div><strong>Two-branch artifacts</strong><p>{html.escape(two_branch_service.reason)}</p></div></div>'
+                f'<div><strong>Two-branch artifacts</strong><p>{html.escape(two_branch_service.reason)}</p></div></div>',
+                padding=True,
             )
             branch_text = gr.Textbox(
                 label="Arabic sentence", placeholder="Enter a sentence containing a supported word",
@@ -158,7 +164,7 @@ def create_app(service=None):
             with gr.Row():
                 branch_run = gr.Button("Run the two separate branches", variant="primary", interactive=service.ready)
                 branch_clear = gr.Button("Clear")
-            branch_output = gr.HTML('<section class="result">Enter a sentence to see Branch 1, Branch 2, and the fusion decision separately.</section>')
+            branch_output = gr.HTML('<section class="result">Enter a sentence to see Branch 1, Branch 2, and the fusion decision separately.</section>', padding=True)
             with gr.Accordion("Technical trace", open=False):
                 branch_processed = gr.Textbox(label="Processed sentence", interactive=False, rtl=True)
                 branch_selected = gr.Textbox(label="Context word actually used", interactive=False)
@@ -182,7 +188,7 @@ def create_app(service=None):
             column=gr.Dropdown(label=T["column"],choices=[])
             message=gr.Markdown("")
             run=gr.Button(T["batch_button"],interactive=service.ready,variant="primary")
-            preview=gr.Dataframe(label=T["preview"],interactive=False)
+            preview=gr.Dataframe(label=T["preview"],interactive=False,row_count=1)
             download=gr.File(label=T["download"],interactive=False)
             def columns(path):
                 if not path:return gr.update(choices=[],value=None),""
@@ -194,6 +200,7 @@ def create_app(service=None):
                         f'Loaded {len(frame)} rows. Text column selected: "{selected}".',
                     )
                 except Exception as exc:
+                    LOGGER.warning("Uploaded file inspection failed: %s", exc, exc_info=True)
                     return gr.update(choices=[],value=None),str(exc) if isinstance(exc,ValueError) else "The file could not be read."
             upload.change(columns,upload,[column,message],api_name=False)
             def batch(path,name,progress=gr.Progress()):
@@ -209,7 +216,9 @@ def create_app(service=None):
                     errors=int(result.processing_error.fillna("").ne("").sum())
                     return view,output,f"OFF: {off} · NOT: {not_} · Errors: {errors}"
                 except (ValueError,ModelUnavailable) as exc:return None,None,str(exc)
-                except Exception:return None,None,"The file could not be analyzed. Check the configuration and try again."
+                except Exception:
+                    LOGGER.exception("Batch analysis failed")
+                    return None,None,"The file could not be analyzed. Check the configuration and try again."
             run.click(batch,[upload,column],[preview,download,message],api_name=False)
         with gr.Tab("Word Trace"):
             gr.Markdown(
@@ -230,7 +239,7 @@ def create_app(service=None):
                 f"Evidence dataset: {len(trace_service.frame):,} word–sentence occurrences across "
                 f"{len(trace_service.available_words):,} selected words."
             )
-            trace_table = gr.Dataframe(label="Sentence-level evidence", interactive=False, wrap=True, type="pandas")
+            trace_table = gr.Dataframe(label="Sentence-level evidence", interactive=False, wrap=True, type="pandas", row_count=1)
             trace_download = gr.File(label="Evidence export", interactive=False)
             trace_plot = gr.Plot(label="Original versus fine-tuned contextual representations")
             trace_plot_status = gr.Markdown(
@@ -294,4 +303,8 @@ def launch_options(settings=None):
                 share=False,show_error=False,show_api=False,max_file_size=f"{settings.max_file_mb}mb")
 
 if __name__=="__main__":
+    logging.basicConfig(
+        level=os.getenv("LOG_LEVEL", "INFO").upper(),
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
     create_app().queue(default_concurrency_limit=1,max_size=20).launch(**launch_options())

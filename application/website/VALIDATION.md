@@ -20,7 +20,8 @@ Final verification date: 2026-12-06
 
 ## Automated and runtime validation
 
-- `python -m pytest -q application/website/tests --basetemp .pytest-tmp`: **34 passed, 2 skipped**.
+- Public regression suite: **36 passed, 2 skipped**.
+- Private real-checkpoint integration suite: **2 passed**.
 - Repository validation passed for all 10 documented experiment folders.
 - Actual local Experiment 5 MARBERTv2 model and tokenizer loading succeeded on
   CPU, and the Gradio application returned HTTP status 200.
@@ -58,6 +59,15 @@ was collected after three warm-up requests on an 8-core/16-thread AMD CPU with
 | Batch-8 throughput | 66.95 sentences/s |
 | Peak process RAM | 989.05 MiB |
 | Model files on disk | 623.79 MiB |
+
+## Sustained private-model preflight
+
+The final private checkpoint passed checksum verification and exact saved-output
+parity. A 1,000-row CPU batch completed in 18.31 seconds (54.62 rows/s) with
+zero failed rows and preserved order. The same preflight verified cached model
+loading, contextual activation for a supported word, and unchanged Branch 1
+fallback when no supported word was present. The machine-specific output is in
+`review_outputs/demo_preflight_report.json`.
 
 This is a five-word proof of concept based on 60 reviewed development examples
 and a constructed 40-sentence test set. It is not evidence of universal

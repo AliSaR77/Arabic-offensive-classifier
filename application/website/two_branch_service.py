@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 from pathlib import Path
 
 import numpy as np
 
 from model_service import InputError, ModelUnavailable
+
+LOGGER = logging.getLogger(__name__)
 
 
 class TwoBranchUnavailable(RuntimeError):
@@ -52,6 +55,7 @@ class TwoBranchService:
             self.ready = True
             self.reason = "Five-word context model and fusion parameters are ready."
         except Exception:
+            LOGGER.exception("Two-branch artifact validation failed")
             self.ready = False
             self.reason = "The two-branch artifacts could not be verified. Rebuild them from Experiment 5."
         return self.ready

@@ -1,6 +1,7 @@
 """Fast structural and safety checks for the public research repository."""
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,6 +15,23 @@ SECRET_PATTERNS = {
     "AWS access key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
 }
+
+def publishable_files():
+    """Files Git would publish: tracked or untracked-but-not-ignored.
+
+    Local-only items such as ``.venv`` and the private model weights are ignored
+    by Git, so they are not scanned. Falls back to a full walk without Git.
+    """
+    try:
+        listing = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=ROOT, check=True, capture_output=True,
+        ).stdout
+        paths = [ROOT / name.decode("utf-8") for name in listing.split(b"\0") if name]
+        return [path for path in paths if path.is_file()]
+    except (OSError, subprocess.CalledProcessError):
+        return [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+
 
 def main():
     failures = []
@@ -40,9 +58,7 @@ def main():
         if not (experiment / "README.md").is_file():
             fail(f"missing experiment README: {experiment.relative_to(ROOT)}")
 
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
-            continue
+    for path in publishable_files():
         relative = path.relative_to(ROOT)
         if path.stat().st_size > MAX_BYTES:
             fail(f"file exceeds safe GitHub size: {relative}")

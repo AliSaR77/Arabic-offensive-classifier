@@ -4,13 +4,13 @@ This script never invents predictions or explanations.  It copies gold labels an
 provenance from the frozen project workbook. Prediction and PCA
 columns remain empty until they are produced by the corresponding model run.
 """
+
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
 import pandas as pd
-
 
 DEFAULT_WORDS = [
     "خنازير",
@@ -65,9 +65,7 @@ def build_evidence(workbook: Path, words: list[str]) -> pd.DataFrame:
         raise ValueError("None of the selected words occur in the supplied workbook.")
 
     evidence = pd.concat(rows, ignore_index=True)
-    evidence = evidence.rename(
-        columns={"tweet_model": "sentence", "binary": "gold_label"}
-    )
+    evidence = evidence.rename(columns={"tweet_model": "sentence", "binary": "gold_label"})
     evidence.insert(0, "evidence_id", [f"TRACE-{i:06d}" for i in range(1, len(evidence) + 1)])
 
     # These fields are deliberately blank.  They are populated only from real
@@ -100,15 +98,21 @@ def build_review_sample(evidence: pd.DataFrame, per_word: int = 12) -> pd.DataFr
     for word, group in evidence.groupby("search_word", sort=True):
         parts = []
         for _, label_group in group.groupby("gold_label", sort=True):
-            parts.append(label_group.sample(n=min(len(label_group), max(1, per_word // 2)), random_state=42))
+            parts.append(
+                label_group.sample(n=min(len(label_group), max(1, per_word // 2)), random_state=42)
+            )
         sample = pd.concat(parts).drop_duplicates("evidence_id")
         if len(sample) < per_word:
             remaining = group[~group["evidence_id"].isin(sample["evidence_id"])]
             if not remaining.empty:
-                sample = pd.concat([
-                    sample,
-                    remaining.sample(n=min(per_word - len(sample), len(remaining)), random_state=42),
-                ])
+                sample = pd.concat(
+                    [
+                        sample,
+                        remaining.sample(
+                            n=min(per_word - len(sample), len(remaining)), random_state=42
+                        ),
+                    ]
+                )
         selected.append(sample.head(per_word))
     return pd.concat(selected, ignore_index=True)
 
@@ -132,7 +136,9 @@ def main() -> None:
     review = build_review_sample(evidence, max(2, args.review_per_word))
     review_path = args.output.with_name("case_study_review.csv")
     review.to_csv(review_path, index=False, encoding="utf-8-sig")
-    summary = evidence.groupby(["search_word", "gold_label"], dropna=False).size().unstack(fill_value=0)
+    summary = (
+        evidence.groupby(["search_word", "gold_label"], dropna=False).size().unstack(fill_value=0)
+    )
     summary["total"] = summary.sum(axis=1)
     summary.to_csv(args.output.with_name("word_trace_summary.csv"), encoding="utf-8-sig")
     counts = evidence.groupby("search_word").size().sort_values(ascending=False)

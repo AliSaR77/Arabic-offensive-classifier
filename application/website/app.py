@@ -56,22 +56,25 @@ def make_batch_preview(result, text_column):
     }
     return preview.rename(columns=labels).replace({True: "Yes", False: "No"})
 
-def result_card(result):
+def result_card(result, threshold=None):
+    """Render the result card; ``threshold`` overrides the default low-confidence limit."""
     offensive = result["prediction"] == "OFF"
     label = "Offensive" if offensive else "Not Offensive"
     explanation = "The model detected patterns associated with offensive language." if offensive else "The model did not detect strong patterns associated with offensive language."
     confidence = result["confidence"]*100
     warnings = []
-    if result["low_confidence"]: warnings.append("Low confidence: manual review is recommended.")
+    low_confidence = result["confidence"] < threshold if threshold is not None else result["low_confidence"]
+    if low_confidence: warnings.append("Low confidence: manual review is recommended.")
     if result.get("warning"): warnings.append(result["warning"])
     warning = " ".join(html.escape(w) for w in warnings)
     warning_html = f'<p class="result-warning">{warning}</p>' if warning else ""
     return f'<section class="result {"off" if offensive else "not"}" aria-live="polite"><div class="result-top"><span class="result-kicker">CLASSIFICATION</span><span class="result-code">{result["prediction"]}</span></div><h2>{label}</h2><p class="result-summary">{explanation}</p><div class="confidence-row"><strong>Confidence</strong><strong>{confidence:.1f}%</strong></div><div class="meter" role="meter" aria-label="Model confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{confidence:.1f}"><span style="width:{confidence:.1f}%"></span></div><div class="probability-grid"><div><span>OFF probability</span><strong>{result["off_probability"]*100:.1f}%</strong></div><div><span>NOT probability</span><strong>{result["not_probability"]*100:.1f}%</strong></div></div>{warning_html}</section>'
 
-def analyze_text(text, service):
+def analyze_text(text, service, threshold=None):
+    """Classify one text and return the card, processed text, timing and model version."""
     try:
         result = service.predict(text)
-        return result_card(result), result["processed_text"], f'{result["processing_time_ms"]:.1f} ms', result["model_version"]
+        return result_card(result, threshold), result["processed_text"], f'{result["processing_time_ms"]:.1f} ms', result["model_version"]
     except (InputError, ModelUnavailable) as exc:
         return f'<div class="notice" role="alert">{html.escape(str(exc))}</div>', "", "", ""
     except Exception:
@@ -124,11 +127,13 @@ def create_app(service=None):
                 clear=gr.Button(T["clear"])
             card=gr.HTML(empty)
             gr.Markdown(T["calibration"])
+            with gr.Accordion("Display setting: low-confidence warning",open=False):
+                threshold=gr.Slider(0.5,0.95,value=settings.low_confidence,step=0.01,label="Warn when confidence is below",info="Only changes when the warning is shown; it never changes the OFF/NOT decision.")
             with gr.Accordion(T["technical"],open=False):
                 processed=gr.Textbox(label="Processed text",interactive=False,rtl=True)
                 timing=gr.Textbox(label="Processing time",interactive=False)
                 version=gr.Textbox(label="Model version",interactive=False)
-            analyze.click(lambda x:analyze_text(x,service),text,[card,processed,timing,version],api_name=False)
+            analyze.click(lambda x,t:analyze_text(x,service,t),[text,threshold],[card,processed,timing,version],api_name=False)
             clear.click(lambda:("",empty,"","",""),outputs=[text,card,processed,timing,version],queue=False,api_name=False)
         with gr.Tab("Two-Branch"):
             gr.Markdown(

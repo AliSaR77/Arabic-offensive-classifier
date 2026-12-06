@@ -1,4 +1,5 @@
 """Guards for files a fresh clone needs and for the model download helper."""
+
 import hashlib
 import importlib.util
 import sys
@@ -15,7 +16,9 @@ from config import Settings  # noqa: E402
 
 
 def _load_downloader():
-    spec = importlib.util.spec_from_file_location("download_model", ROOT / "scripts" / "download_model.py")
+    spec = importlib.util.spec_from_file_location(
+        "download_model", ROOT / "scripts" / "download_model.py"
+    )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

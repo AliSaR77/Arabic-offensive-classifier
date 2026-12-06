@@ -60,4 +60,5 @@ later single sentences take roughly 60 ms on a CPU.
 | The page says the model could not be activated | A bundle file is missing or the checksum differs. Run `scripts/download_model.py --from-dir <folder>` and read its message. |
 | `python` prints nothing | `python` is the Windows Store stub. Use `.venv\Scripts\python.exe` as shown above. |
 | `Activate.ps1 cannot be loaded` | Do not activate; call `.venv\Scripts\python.exe` directly. |
+| `INTERNALERROR ... 'NodeId' object has no attribute '_str_cache'` | pytest 9 crashes on the original Python 3.10.0 release. Run `.venv\Scripts\python.exe -m pip install "pytest>=8.3,<9"` (the requirements file now pins this) or use Python 3.10.11 or newer. |
 | `ModuleNotFoundError: training_preprocessing` | Use the final release; the file is tracked from `v1.0-final` onwards. |

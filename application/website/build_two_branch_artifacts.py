@@ -1,4 +1,5 @@
 """Rebuild deployable two-branch artifacts from Experiment 5 reviewed evidence."""
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +27,9 @@ def main():
     review = pd.read_csv(args.results / "human_review_case_studies.csv", keep_default_na=False)
     review["y"] = review["human_offensiveness_review"].map({"NOT": 0, "OFF": 1})
     counts = pd.crosstab(review["word"], review["human_offensiveness_review"])
-    eligible = sorted(counts[(counts.get("OFF", 0) >= 3) & (counts.get("NOT", 0) >= 3)].index.tolist())
+    eligible = sorted(
+        counts[(counts.get("OFF", 0) >= 3) & (counts.get("NOT", 0) >= 3)].index.tolist()
+    )
     data = review[review.word.isin(eligible)].copy().reset_index(drop=True)
     compact = np.load(args.results / "reviewed_context_vectors.npz")
     lookup = dict(zip(compact["review_ids"].astype(str), compact["vectors"].astype(np.float32)))
@@ -65,22 +68,35 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         args.output / "word_centroids.npz",
-        **{f"{word}__{label}": vector for word, pair in centroids.items() for label, vector in pair.items()},
+        **{
+            f"{word}__{label}": vector
+            for word, pair in centroids.items()
+            for label, vector in pair.items()
+        },
     )
     fusion = {
-        "feature_mean": scaler.mean_.tolist(), "feature_scale": scaler.scale_.tolist(),
-        "coefficient": regression.coef_[0].tolist(), "intercept": float(regression.intercept_[0]),
-        "regularization_C": 0.1, "decision_threshold": 0.5,
+        "feature_mean": scaler.mean_.tolist(),
+        "feature_scale": scaler.scale_.tolist(),
+        "coefficient": regression.coef_[0].tolist(),
+        "intercept": float(regression.intercept_[0]),
+        "regularization_C": 0.1,
+        "decision_threshold": 0.5,
     }
-    (args.output / "fusion_parameters.json").write_text(json.dumps(fusion, indent=2), encoding="utf-8")
+    (args.output / "fusion_parameters.json").write_text(
+        json.dumps(fusion, indent=2), encoding="utf-8"
+    )
     metadata = {
-        "status": "proof_of_concept", "eligible_words": eligible,
-        "training_examples": int(len(data)), "seed": 42,
+        "status": "proof_of_concept",
+        "eligible_words": eligible,
+        "training_examples": int(len(data)),
+        "seed": 42,
         "embedding_space": "Fine-tuned Experiment 5 MARBERTv2, 768 dimensions",
         "features": ["sentence_logit", "context_score"],
         "limitation": "Validated only on five words and a 40-sentence constructed test set.",
     }
-    (args.output / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.output / "metadata.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     joblib.dump(pipeline, args.output / "fusion_layer_reference.joblib")
     print(f"Saved two-branch artifacts for {len(eligible)} words and {len(data)} examples.")
 

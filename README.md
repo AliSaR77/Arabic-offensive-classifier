@@ -7,6 +7,20 @@ This repository contains the final reproducible research package for Khalifa Uni
 
 The repository keeps training code, notebooks, frozen evaluation data, row-level results, figures, reports, and the local web application together. Large model weights and restricted raw corpora are deliberately kept outside Git; see [Data and model availability](#data-and-model-availability).
 
+## What it looks like
+
+A local, offline research tool: type a sentence, upload a CSV/XLSX file, or trace a word through the evidence corpus. It is decision support for a human reviewer, not an automatic moderator.
+
+| Single text | Result | Two-branch research model |
+| --- | --- | --- |
+| ![Single Text input](docs/screenshots/01_single_text_input.png) | ![Result card](docs/screenshots/02_single_text_result.png) | ![Two-branch view](docs/screenshots/03_two_branch.png) |
+
+| Word Trace | Batch Analysis |
+| --- | --- |
+| ![Word Trace](docs/screenshots/04_word_trace.png) | ![Batch Analysis](docs/screenshots/05_batch_analysis.png) |
+
+**Known limits:** strong on data similar to the seven training sources (Macro F1 0.9166), much weaker on fully unseen text (0.7150 on external MLMA); the two-branch model covers five words only and is a proof of concept.
+
 ## Main results
 
 | Study | Main result |

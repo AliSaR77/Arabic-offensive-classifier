@@ -1,4 +1,5 @@
 """Sentence tracing, evidence export, and contextual plotting utilities."""
+
 from __future__ import annotations
 
 import html
@@ -6,7 +7,6 @@ import tempfile
 from pathlib import Path
 
 import pandas as pd
-
 
 DISPLAY_COLUMNS = [
     "evidence_id",
@@ -64,7 +64,10 @@ class WordTraceService:
         if not word:
             return pd.DataFrame(columns=DISPLAY_COLUMNS), "Enter an Arabic word."
         if self.frame.empty:
-            return pd.DataFrame(columns=DISPLAY_COLUMNS), "The evidence file has not been generated yet."
+            return (
+                pd.DataFrame(columns=DISPLAY_COLUMNS),
+                "The evidence file has not been generated yet.",
+            )
         matches = self._matches(word)
         if matches.empty:
             return pd.DataFrame(columns=DISPLAY_COLUMNS), "No matching corpus sentences were found."
@@ -92,7 +95,11 @@ class WordTraceService:
     def export(self, visible: pd.DataFrame | list | None, folder: str | Path | None = None):
         if visible is None:
             return None
-        frame = visible if isinstance(visible, pd.DataFrame) else pd.DataFrame(visible, columns=DISPLAY_COLUMNS)
+        frame = (
+            visible
+            if isinstance(visible, pd.DataFrame)
+            else pd.DataFrame(visible, columns=DISPLAY_COLUMNS)
+        )
         if frame.empty:
             return None
         target = Path(folder or tempfile.mkdtemp(prefix="word_trace_")) / "word_trace_evidence.csv"
@@ -121,6 +128,7 @@ class WordTraceService:
 
         if go is None:
             import matplotlib.pyplot as plt
+
             figure, axes = plt.subplots(1, 2, figsize=(11, 4.5))
             colors = {"OFF": "#dc2626", "NOT": "#2563eb"}
             for axis, (x, y, title) in zip(axes, coordinate_sets):
@@ -128,7 +136,9 @@ class WordTraceService:
                 for label in ["NOT", "OFF"]:
                     group = valid[valid["gold_label"] == label]
                     axis.scatter(group[x], group[y], label=label, color=colors[label], alpha=0.72)
-                axis.set_title(title); axis.grid(alpha=0.2); axis.legend()
+                axis.set_title(title)
+                axis.grid(alpha=0.2)
+                axis.legend()
             figure.suptitle(f"Contextual representations for: {word}")
             figure.tight_layout()
             return figure
@@ -141,15 +151,23 @@ class WordTraceService:
                 group = valid[valid["gold_label"] == label]
                 figure.add_trace(
                     go.Scatter(
-                        x=group[x], y=group[y], mode="markers", name=label,
-                        legendgroup=label, showlegend=column == 1,
+                        x=group[x],
+                        y=group[y],
+                        mode="markers",
+                        name=label,
+                        legendgroup=label,
+                        showlegend=column == 1,
                         marker={"color": colors[label], "size": 9, "opacity": 0.72},
                         customdata=group[["sentence", "source", "model_prediction"]].values,
                         hovertemplate="%{customdata[0]}<br>Source: %{customdata[1]}<br>Prediction: %{customdata[2]}<extra></extra>",
-                    ), row=1, col=column,
+                    ),
+                    row=1,
+                    col=column,
                 )
         figure.update_layout(
             title=f"Contextual representations for: {html.escape(word)}",
-            height=470, template="plotly_white", margin={"l": 30, "r": 20, "t": 70, "b": 35},
+            height=470,
+            template="plotly_white",
+            margin={"l": 30, "r": 20, "t": 70, "b": 35},
         )
         return figure

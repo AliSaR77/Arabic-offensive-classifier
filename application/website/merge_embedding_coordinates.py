@@ -1,4 +1,5 @@
 """Merge a verified occurrence-level PCA export into word-trace evidence."""
+
 from __future__ import annotations
 
 import argparse
@@ -6,10 +7,11 @@ from pathlib import Path
 
 import pandas as pd
 
-
 COORDINATES = [
-    "original_pca_x", "original_pca_y",
-    "finetuned_pca_x", "finetuned_pca_y",
+    "original_pca_x",
+    "original_pca_y",
+    "finetuned_pca_x",
+    "finetuned_pca_y",
     "token_occurrence_index",
 ]
 

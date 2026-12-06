@@ -16,7 +16,7 @@ TEXT = {
     "privacy": "**Privacy:** Inference runs locally. Text is not sent to an external prediction service or stored permanently by the application. Temporary batch files are removed periodically.",
     "ethics": "**Responsible use:** This is a research tool and can make both false-positive and false-negative errors. Use it to support human review—not as the sole basis for punishment, censorship, employment, education, legal, or disciplinary decisions.",
     "confidence": "Model confidence",
-    "calibration": "Confidence is a model probability, not certainty, and may be uncalibrated. Manually review low-confidence results.",
+    "calibration": "Confidence is a model probability, not certainty, and may be uncalibrated. Manually review low-confidence results. Known limits: accuracy is much lower on unseen sources and dialects (Macro F1 0.715 on fully external MLMA text), neutral uses of sensitive words can be flagged as offensive, and the tool must never be the sole basis for a moderation decision.",
     "technical": "Technical Details",
     "file": "Data file",
     "column": "Text column",

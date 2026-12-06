@@ -1,4 +1,4 @@
-# Exact versions the website regression suite (34 passed, 2 skipped) was run on.
+# Exact versions the website regression suite (36 passed, 2 skipped) was run on.
 # Python 3.12.4, Windows, CPU-only PyTorch.  Install PyTorch with
 #   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 # and the rest with   pip install -r requirements.lock

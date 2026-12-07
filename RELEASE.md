@@ -19,7 +19,9 @@
 - Added `docs/RUN_THE_WEBSITE.md` with exact run steps for Windows and Linux.
 - Added `scripts/download_model.py`, which downloads or copies the authorized
   model bundle and verifies its checksum before use.
-- Added `requirements.lock` with the versions the website regression suite (36 passed, 2 skipped) passed on.
+- Added `requirements.lock` with the exact top-level versions used by the final
+  Windows/Python 3.12.16 audit: 36 public website tests, 8 release tests, and 2
+  private-checkpoint integration tests passed.
 
 No experiment code, saved result, figure or report text was changed.
 

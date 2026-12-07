@@ -13,8 +13,9 @@ py -3.10 -m venv .venv
 ```
 
 Using `.venv\Scripts\python.exe` directly avoids the PowerShell execution-policy
-block on `Activate.ps1`. To pin the exact tested versions use
-`requirements.lock` (Python 3.12, CPU PyTorch) instead of the requirements file.
+block on `Activate.ps1`. To reproduce the final audited Windows environment,
+use `requirements.lock` (Python 3.12.16, CPU PyTorch). For other platforms or
+Python versions, use the supported ranges above.
 
 Linux or macOS:
 

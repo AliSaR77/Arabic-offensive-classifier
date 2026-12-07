@@ -1,22 +1,20 @@
-# Exact versions the website regression suite (36 passed, 2 skipped) was run on.
-# Python 3.12.4, Windows, CPU-only PyTorch.  Install PyTorch with
-#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-# and the rest with   pip install -r requirements.lock
-accelerate==1.16.0
-datasets==5.0.1
+# Exact top-level versions used for the final Windows audit:
+# Python 3.12.16, 36 public website tests, 8 release tests, and
+# 2 private-checkpoint integration tests. This lock is for the audited
+# Windows/Python 3.12 environment; use application/website/requirements.txt
+# for the supported cross-platform version ranges.
 gradio==5.50.0
 huggingface_hub==0.36.2
 joblib==1.6.0
-matplotlib==3.11.2
-numpy==2.5.5
+numpy==2.3.5
 openpyxl==3.1.5
 pandas==2.3.3
-plotly==7.2.0
+plotly==6.9.0
 pytest==9.2.0
 safetensors==0.8.0
 scikit-learn==1.9.1
 scipy==1.18.1
-seaborn==0.13.2
 tokenizers==0.22.2
+torch==2.15.0
 tqdm==4.70.1
 transformers==4.57.6

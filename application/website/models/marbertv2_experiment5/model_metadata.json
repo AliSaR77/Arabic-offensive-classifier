@@ -1,0 +1,24 @@
+{
+  "model_name": "MARBERTv2 Experiment 5",
+  "base_model": "UBC-NLP/MARBERTv2",
+  "task": "binary Arabic offensive-language classification",
+  "labels": {
+    "0": "NOT",
+    "1": "OFF"
+  },
+  "max_length": 128,
+  "best_checkpoint": "/content/MARBERTv2_Experiment5_Unified/checkpoint-3580",
+  "best_validation_macro_f1": 0.9155545924782169,
+  "random_seed": 42,
+  "model_version": "MARBERTv2 Experiment 5",
+  "preprocessing_version": "sdp2-unified-tweet-model-v1",
+  "id2label": {
+    "0": "NOT",
+    "1": "OFF"
+  },
+  "label2id": {
+    "NOT": 0,
+    "OFF": 1
+  },
+  "num_labels": 2
+}

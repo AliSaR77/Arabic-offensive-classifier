@@ -19,8 +19,8 @@ SECRET_PATTERNS = {
 def publishable_files():
     """Files Git would publish: tracked or untracked-but-not-ignored.
 
-    Local-only items such as ``.venv`` and the private model weights are ignored
-    by Git, so they are not scanned. Falls back to a full walk without Git.
+    Local-only items such as ``.venv`` are ignored by Git, so they are not
+    scanned. Falls back to a full walk without Git.
     """
     try:
         listing = subprocess.run(
@@ -31,6 +31,18 @@ def publishable_files():
         return [path for path in paths if path.is_file()]
     except (OSError, subprocess.CalledProcessError):
         return [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts]
+
+
+def is_lfs_tracked(relative):
+    """Return True when Git attributes route the file through Git LFS."""
+    try:
+        result = subprocess.run(
+            ["git", "check-attr", "filter", "--", relative.as_posix()],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        return result.endswith(": lfs")
+    except (OSError, subprocess.CalledProcessError):
+        return False
 
 
 def main():
@@ -60,7 +72,7 @@ def main():
 
     for path in publishable_files():
         relative = path.relative_to(ROOT)
-        if path.stat().st_size > MAX_BYTES:
+        if path.stat().st_size > MAX_BYTES and not is_lfs_tracked(relative):
             fail(f"file exceeds safe GitHub size: {relative}")
         if path.suffix.lower() == ".ipynb":
             try:

@@ -1,5 +1,12 @@
 models/*
 !models/README.md
+!models/marbertv2_experiment5/
+!models/marbertv2_experiment5/config.json
+!models/marbertv2_experiment5/model_metadata.json
+!models/marbertv2_experiment5/model.safetensors
+!models/marbertv2_experiment5/tokenizer_config.json
+!models/marbertv2_experiment5/tokenizer.json
+!models/marbertv2_experiment5/training_args.bin
 *.zip
 .env
 .venv/

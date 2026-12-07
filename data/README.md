@@ -7,26 +7,15 @@
 - Frozen MLMA splits inside Experiment 6.
 - Row-level MLMA predictions required for verification.
 - Manually constructed untouched two-branch examples and reviewed research evidence inside Experiment 5.
+- The complete cleaned 71,585-row corpus and audit workbook at `release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx`.
 
-## What is not included
+## Released corpus
 
-The complete 71,585-row unified corpus is not committed. It combines datasets with different redistribution terms and contains social-media text. The 635 MB internal workbook is also unsuitable for ordinary GitHub history.
-
-Researchers should obtain each source from its official release, confirm its license, and place it under a local ignored directory such as:
-
-```text
-data/
-  raw/
-    aratox/
-    youtube_comments/
-    osact2022/
-    t_hsab/
-    l_hsab/
-    mpold/
-    mlma/
-```
-
-`data/raw/` is ignored by Git.
+The project team confirms redistribution permission for the released workbook,
+including its social-media text and source identifiers. The workbook contains
+68,239 internal rows and 3,346 MLMA external-test rows, for 71,585 rows in
+total. `data/raw/` remains ignored so that temporary source downloads and API
+exports are not committed accidentally.
 
 ## Unified schema
 
@@ -52,5 +41,5 @@ Exact input column names differ by notebook and are printed before training. Upd
 
 - Do not commit API keys or platform credentials.
 - Do not reintroduce usernames removed by the source datasets.
-- Do not publish restricted raw text without license review.
+- Reuse the released text only within the permissions and attribution requirements of its original sources.
 - Keep source identifiers only where required for reproducibility.

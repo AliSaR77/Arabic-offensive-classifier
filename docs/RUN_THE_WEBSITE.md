@@ -1,6 +1,6 @@
 # Run the website
 
-Requires Python 3.10, 3.11 or 3.12 and the authorized model bundle (about 621 MiB).
+Requires Python 3.10, 3.11 or 3.12 and Git LFS for the included model bundle (about 621 MiB).
 Run every command from the repository root.
 
 ## 1. Create an environment and install
@@ -24,14 +24,16 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r application/website/requirements.txt
 ```
 
-## 2. Put the model bundle in place
+## 2. Retrieve the included model bundle
 
-The weights are not stored in Git. Either copy the authorized bundle to
-`application/website/models/marbertv2_experiment5/` or fetch it:
+The checkpoint is versioned with Git LFS at
+`application/website/models/marbertv2_experiment5/`. A normal clone with Git
+LFS installed retrieves it automatically. If the file is only a small pointer,
+run:
 
 ```powershell
-.venv\Scripts\python.exe scripts/download_model.py --from-dir "D:\path\to\MARBERTv2_Experiment5_Final"
-.venv\Scripts\python.exe scripts/download_model.py --url "https://<approved-host>/marbertv2_experiment5.zip"
+git lfs install
+git lfs pull
 ```
 
 The script refuses to finish unless `model.safetensors` has the expected SHA-256
@@ -49,7 +51,7 @@ The bundle folder must contain `config.json`, `model.safetensors`,
 .venv\Scripts\python.exe application/website/app.py
 ```
 
-Expected: `36 passed, 2 skipped` (the two skipped tests need private files).
+Expected: `36 passed, 2 skipped` (the two skipped tests are opt-in integration checks).
 Open the address printed in the terminal, normally `http://127.0.0.1:7860`.
 The first request after start-up is slow (about 10 s) while the model warms up;
 later single sentences take roughly 60 ms on a CPU.
@@ -58,7 +60,7 @@ later single sentences take roughly 60 ms on a CPU.
 
 | Symptom | Cause and fix |
 | --- | --- |
-| The page says the model could not be activated | A bundle file is missing or the checksum differs. Run `scripts/download_model.py --from-dir <folder>` and read its message. |
+| The page says the model could not be activated | A bundle file is missing or the checksum differs. Run `git lfs pull`, then compare the checksum with `RELEASE.md`. |
 | `python` prints nothing | `python` is the Windows Store stub. Use `.venv\Scripts\python.exe` as shown above. |
 | `Activate.ps1 cannot be loaded` | Do not activate; call `.venv\Scripts\python.exe` directly. |
 | `INTERNALERROR ... 'NodeId' object has no attribute '_str_cache'` | pytest 9 crashes on the original Python 3.10.0 release. Run `.venv\Scripts\python.exe -m pip install "pytest>=8.3,<9"` (the requirements file now pins this) or use Python 3.10.11 or newer. |

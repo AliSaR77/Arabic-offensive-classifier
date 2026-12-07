@@ -20,13 +20,11 @@ This directory contains the application used to demonstrate the Arabic offensive
 - `VALIDATION.md` — validation evidence and known limitations.
 - `diagnostics/diagnose_dog_shortcut.py` — a model sanity check for spurious dog-related lexical shortcuts.
 
-## Required private model bundle
+## Included model bundle
 
-Quick run guide: [`docs/RUN_THE_WEBSITE.md`](../../docs/RUN_THE_WEBSITE.md). A bundle can be copied in and checksum-verified with `python scripts/download_model.py --from-dir <folder>`.
+Quick run guide: [`docs/RUN_THE_WEBSITE.md`](../../docs/RUN_THE_WEBSITE.md).
 
-The 621.22 MiB Experiment 5 weight file is intentionally excluded from GitHub.
-Obtain the authorized `MARBERTv2_Experiment5_Final` bundle from the team’s
-approved private storage. The expected default folder is:
+The Experiment 5 checkpoint is included through Git LFS at:
 
 ```text
 application/website/models/marbertv2_experiment5/
@@ -57,7 +55,8 @@ Get-FileHash -Algorithm SHA256 .\models\marbertv2_experiment5\model.safetensors
 
 If the model is stored elsewhere, set `MODEL_DIR` to its absolute directory.
 The remaining configuration variables and safe defaults are documented in
-`.env.example`. Never commit the private weights or restricted corpus files.
+`.env.example`. After cloning, run `git lfs pull` if the weight file was not
+downloaded automatically.
 
 ## Setup, validation, and execution
 
@@ -78,8 +77,7 @@ python -m pytest -q application/website/tests --basetemp .pytest-tmp
 ```
 
 The expected validated result is `36 passed, 2 skipped`. The two skipped tests
-require private integration artifacts and are intentionally opt-in. Then launch
-the website from the repository root:
+are opt-in integration checks. Then launch the website from the repository root:
 
 ```bash
 python application/website/app.py
@@ -89,7 +87,7 @@ The terminal prints the local address, normally `http://127.0.0.1:7860`. A
 successful startup must show that the model bundle and two-branch artifacts are
 ready before the live demonstration begins.
 
-For a complete private-model check, including saved-output parity, a 1,000-row
+For a complete checkpoint check, including saved-output parity, a 1,000-row
 sustained batch, context activation, and fallback behavior, run:
 
 ```powershell
@@ -106,4 +104,6 @@ The two-branch component is a proof of concept based on 60 reviewed development 
 
 ## Security and privacy
 
-Do not commit API keys, model weights, uploaded user data, or restricted corpus text. The application validates inputs, disables remote model code, and protects exported spreadsheets against formula injection.
+Do not commit API keys or uploaded user data. The released model and corpus are
+intentional versioned artifacts. The application validates inputs, disables
+remote model code, and protects exported spreadsheets against formula injection.

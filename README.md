@@ -5,7 +5,7 @@ This repository contains the final reproducible research package for Khalifa Uni
 1. A practical binary OFF/NOT classifier built from a seven-source Arabic corpus, followed by contextual-embedding analysis and a two-branch hidden-meaning proof of concept.
 2. A controlled reconstruction and modern extension of the Arabic MLMA study across five tasks, historical baselines, four Arabic transformers, multi-task learning, and repeated random seeds.
 
-The repository keeps training code, notebooks, frozen evaluation data, row-level results, figures, reports, and the local web application together. Large model weights and restricted raw corpora are deliberately kept outside Git; see [Data and model availability](#data-and-model-availability).
+The repository keeps training code, notebooks, frozen evaluation data, row-level results, figures, reports, the complete cleaned corpus, the final model checkpoint, and the local web application together. The large weight file is versioned with Git LFS; see [Data and model availability](#data-and-model-availability).
 
 ## What it looks like
 
@@ -102,10 +102,9 @@ Open the README inside the relevant experiment folder. Every experiment document
 
 ### 4. Run the website
 
-Step-by-step instructions, including the model download check and troubleshooting, are in [`docs/RUN_THE_WEBSITE.md`](docs/RUN_THE_WEBSITE.md); the release record is [`RELEASE.md`](RELEASE.md).
+Step-by-step instructions and troubleshooting are in [`docs/RUN_THE_WEBSITE.md`](docs/RUN_THE_WEBSITE.md); the release record is [`RELEASE.md`](RELEASE.md).
 
-After placing the trained Experiment 5 model in the exact location described by
-the [website README](application/website/README.md):
+The trained Experiment 5 model is already stored in the expected location. Run:
 
 ```bash
 pip install -r application/website/requirements.txt
@@ -133,14 +132,14 @@ For the MLMA track:
 
 ## Data and model availability
 
-The 71,585-row unified corpus and MARBERTv2 model weights are not stored in ordinary Git history. The corpus combines sources with different licenses and contains social-media text; the model checkpoint is also larger than GitHub's normal per-file limit. The repository instead contains:
-
-- source counts and provenance;
-- required schemas and label mappings;
-- frozen MLMA research splits and row-level results;
-- public acquisition references;
-- model configuration and metadata;
-- checks that explain the expected local paths.
+The complete 71,585-row cleaned corpus is stored at
+[`data/release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx`](data/release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx).
+The final Experiment 5 checkpoint is stored at
+[`application/website/models/marbertv2_experiment5/`](application/website/models/marbertv2_experiment5/),
+with the 621.22 MiB `model.safetensors` file managed by Git LFS. A fresh clone
+therefore requires Git LFS to retrieve the full checkpoint rather than its
+small pointer file. The team confirms redistribution permission for these
+evaluation and reproducibility artifacts.
 
 See [`data/README.md`](data/README.md), the
 [`model card`](project_information/MODEL_CARD.md), and the

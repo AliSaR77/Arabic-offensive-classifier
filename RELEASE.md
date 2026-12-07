@@ -8,7 +8,8 @@
 | Submitted report | `docs/final_report/COSC06-SDPII Final Report.pdf` (78 pages) |
 | Submitted report SHA-256 | `01DEB5D1704A2ADB1E6177D894E4715108B08DADC9FE98E16C1E59C4598FBA3A` |
 | Model weights (`model.safetensors`) SHA-256 | `E39E6368957AA3F7471110192AAFC667C1BC2AA9F6F6934E419C1ED37909DC24` |
-| Model weights size | 621.22 MiB (not stored in Git) |
+| Model weights size | 621.22 MiB (stored through Git LFS) |
+| Released corpus | `data/release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx` (71,585 rows) |
 | Release integrity manifest | `project_information/MANIFEST.sha256` (`python scripts/release_manifest.py --check`) |
 
 ## What the final polish changed
@@ -31,4 +32,5 @@ No experiment code, saved result, figure or report text was changed.
 Get-FileHash -Algorithm SHA256 application\website\models\marbertv2_experiment5\model.safetensors
 ```
 
-The output must equal the model checksum above.
+The output must equal the model checksum above. If a clone contains only an LFS
+pointer, run `git lfs install` followed by `git lfs pull`.

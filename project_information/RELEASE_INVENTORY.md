@@ -25,17 +25,18 @@ quality and performance claims can be verified directly.
 - A continuous-integration check for structure, notebook validity, oversized
   files, personal paths, common credential patterns, Python compilation, and
   the 34-test website regression suite.
+- The complete 71,585-row cleaned corpus workbook.
+- The final Experiment 5 checkpoint, with `model.safetensors` managed by Git LFS.
 
 ## Intentionally excluded
 
-- The 71,585-row private unified workbook and raw source downloads.
-- The 651 MB MARBERTv2 checkpoint and other model weights.
+- Temporary raw-source downloads that are already represented in the released cleaned corpus.
+- Other intermediate checkpoints and multi-gigabyte contextual vector stores.
 - User uploads, caches, temporary outputs, secrets, and API credentials.
 - Personal absolute paths and contributor machine-specific configuration.
 
 ## Why the exclusions matter
 
-Raw datasets retain their original licenses and may contain social-media text.
-The trained checkpoint exceeds GitHub's ordinary per-file limit. Excluding
-these items keeps the public repository safer and portable while preserving
-the metadata, evaluation outputs, and instructions needed to audit the work.
+Temporary downloads, caches, and intermediate checkpoints are machine-specific
+or regenerable. The released cleaned corpus and final checkpoint are the exact
+artifacts needed to run and audit the submitted system.

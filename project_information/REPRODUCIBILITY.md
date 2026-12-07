@@ -5,8 +5,8 @@
 The repository distinguishes three levels of evidence:
 
 1. **Directly reproducible from committed files:** final analysis notebooks, saved metrics, statistical tables, figures, website unit tests, and repository validation.
-2. **Reproducible after obtaining public source data:** MLMA frozen splits and historical/modern training pipelines.
-3. **Reproducible with team-authorized artifacts:** the unified seven-source corpus, the trained Experiment 5 checkpoint, and full contextual vector stores.
+2. **Reproducible from the released large artifacts:** the unified seven-source corpus and the trained Experiment 5 checkpoint (the checkpoint uses Git LFS).
+3. **Reproducible after regeneration:** the full contextual vector stores, which are multi-gigabyte derived artifacts.
 
 This distinction prevents a README from claiming one-click reproduction when data licenses, model size, or compute access make that untrue.
 
@@ -23,8 +23,8 @@ GPU training may still show small platform-dependent variation.
 
 ## Full reproduction order
 
-1. Acquire the source datasets listed in `data/README.md`.
-2. Recreate the 71,585-row unified corpus using the documented schema and label mapping.
+1. Retrieve the released workbook from `data/release/`.
+2. Verify its 71,585 rows and documented schema and label mapping.
 3. Run Experiment 2 to reproduce the five corpus studies.
 4. Run Experiment 3 on the same frozen rows to isolate encoder freezing.
 5. Save the Experiment 5 checkpoint locally.
@@ -33,16 +33,17 @@ GPU training may still show small platform-dependent variation.
 8. Run Experiments 6–9 for the MLMA historical, modern, multi-task, and repeated-seed studies.
 9. Run Experiment 10 to recreate final tables and figures.
 
-## Large artifacts not committed
+## Large-artifact availability
 
 | Artifact | Reason | Expected local use |
 | --- | --- | --- |
-| Unified 71,585-row workbook | Mixed licenses, social-media text, and large size | Fine-tuning and contextual analysis |
-| Experiment 5 `model.safetensors` | Larger than normal GitHub file limit | Website, inference, and embeddings |
+| Unified 71,585-row workbook | Committed at `data/release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx` | Fine-tuning and contextual analysis |
+| Experiment 5 `model.safetensors` | Versioned with Git LFS because it exceeds GitHub's ordinary file limit | Website, inference, and embeddings |
 | Full float16 contextual vector store | Multi-gigabyte generated artifact | Global token analysis |
 | Hugging Face caches | Regenerable and machine-specific | Training and inference |
 
-Do not use ordinary Git to store these files. Use approved private storage or a documented model/data release after license review.
+The team confirms redistribution permission for the released workbook and
+checkpoint. Generated contextual stores and machine caches remain excluded.
 
 ## Validation
 

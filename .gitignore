@@ -29,6 +29,8 @@ data/private/
 data/restricted/
 *.xlsx
 *.xls
+!data/release/
+!data/release/SDP2_All_Datasets_Clean_Corpus_v2_FIXED.xlsx
 
 # Models, caches, and generated vectors
 models/
@@ -43,6 +45,14 @@ checkpoints/
 *.memmap
 .cache/
 huggingface/
+!application/website/models/
+!application/website/models/marbertv2_experiment5/
+!application/website/models/marbertv2_experiment5/config.json
+!application/website/models/marbertv2_experiment5/model_metadata.json
+!application/website/models/marbertv2_experiment5/model.safetensors
+!application/website/models/marbertv2_experiment5/tokenizer_config.json
+!application/website/models/marbertv2_experiment5/tokenizer.json
+!application/website/models/marbertv2_experiment5/training_args.bin
 
 # Generated output and logs
 logs/
